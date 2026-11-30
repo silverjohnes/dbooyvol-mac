@@ -462,6 +462,17 @@ struct ConnectionEditorView: View {
                     }
                 }
 
+                Section("Доступ") {
+                    Toggle("Только чтение", isOn: $draft.readOnly)
+                        .toggleStyle(.checkbox)
+                        .appToolTip(L10n.tr("Запретить изменение данных и редактирование ячеек результата"))
+                    Text(draft.readOnly
+                         ? L10n.tr("Изменяющие запросы и сохранение правок из таблицы запрещены.")
+                         : L10n.tr("Разрешены изменяющие запросы и сохранение правок из таблицы."))
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+
                 Section("Сервер") {
                     if draft.kind == .sqlite {
                         HStack {

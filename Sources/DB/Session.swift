@@ -6,6 +6,11 @@ final class Session {
     private(set) var connId: String?
     private(set) var serverInfo: String = ""
     private(set) var isConnected = false
+    /// What the driver reported for the profile's read-only setting. When the
+    /// driver cannot enforce it, the app tells the user instead of silently
+    /// promising protection that is not there.
+    private(set) var readOnlyApplied = true
+    private(set) var readOnlyWarning: String?
     private var tunnel: SSHTunnel?
     private var passwordOverride: String?
     /// Asked only for profiles that do not store a password. The app shows the
@@ -75,7 +80,8 @@ final class Session {
             "user": profile.user,
             "password": password,
             "driverPath": profile.driverPath,
-            "oracleSid": profile.oracleSid
+            "oracleSid": profile.oracleSid,
+            "readOnly": profile.readOnly
         ]
         if profile.kind == .oracle {
             params["oracleMode"] = profile.oracleMode.rawValue
@@ -94,6 +100,8 @@ final class Session {
             let res = try await SidecarClient.shared.call("connect", params)
             connId = res["connId"] as? String
             serverInfo = (res["serverVersion"] as? String) ?? ""
+            readOnlyApplied = res["readOnlyApplied"] as? Bool ?? true
+            readOnlyWarning = res["readOnlyWarning"] as? String
             isConnected = connId != nil
         } catch {
             tunnel?.stop()
@@ -178,9 +186,26 @@ final class Session {
         do {
             return try await executeOnce(sql, pageSize: pageSize, params: params)
         } catch {
-            // The server may have dropped an idle session (or the sidecar restarted).
-            // Reconnect once and retry the same statement.
-            guard (error as? SidecarError)?.isConnectionLost == true else { throw error }
+            // Never repeat a statement whose outcome is unknown: a lost
+            // connection after the driver accepted the SQL could mean the
+            // server already ran it (a commit, an INSERT, a DELETE). Retry only
+            // when the sidecar proves the driver never saw the statement.
+            guard let se = error as? SidecarError, se.executed == false else {
+                if let se = error as? SidecarError, se.isConnectionLost {
+                    throw SidecarError(
+                        message: L10n.tr("Соединение потеряно во время выполнения. Результат неизвестен, запрос не повторён."),
+                        sqlState: se.sqlState,
+                        code: se.code,
+                        lost: true
+                    )
+                }
+                throw error
+            }
+            // Best effort: close the abandoned sidecar connection so a server
+            // session does not stay open until the JVM exits.
+            if let old = connId {
+                _ = try? await SidecarClient.shared.call("disconnect", ["connId": old])
+            }
             resetConnection()
             return try await executeOnce(sql, pageSize: pageSize, params: params)
         }
@@ -189,7 +214,9 @@ final class Session {
     private func executeOnce(_ sql: String, pageSize: Int,
                              params: [String: Any]) async throws -> QueryResult {
         try await connect()
-        guard let connId else { throw SidecarError(message: "Нет соединения") }
+        guard let connId else {
+            throw SidecarError(message: "Нет соединения", executed: false)
+        }
         let started = Date()
         let res = try await SidecarClient.shared.call("query", [
             "connId": connId,
@@ -285,6 +312,9 @@ final class Session {
     /// affected counts.
     func updateRows(catalog: String, schema: String, table: String,
                     updates: [[String: Any]], inserts: [[String: Any]]) async throws -> (updated: Int, inserted: Int) {
+        guard !profile.readOnly else {
+            throw SidecarError(message: L10n.tr("Подключение открыто только для чтения — изменение данных запрещено"))
+        }
         try await connect()
         guard let connId else { throw SidecarError(message: "Нет соединения") }
         let res = try await SidecarClient.shared.call("updateRows", [

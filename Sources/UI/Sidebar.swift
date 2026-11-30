@@ -15,6 +15,13 @@ final class TreeItem: NSObject {
     }
 }
 
+/// A row button that knows which connection it belongs to. The row views are
+/// rebuilt on every reload, so the profile id travels with the control instead
+/// of a row index.
+final class ProfileButton: NSButton {
+    var profileID: UUID?
+}
+
 /// Outline view that maps the Delete key to "delete connection" (DBeaver style),
 /// and only when a connection row is selected — never while editing text.
 final class ConnectionOutlineView: NSOutlineView {
@@ -137,13 +144,22 @@ struct SidebarView: NSViewRepresentable {
             self.model = model
         }
 
+        /// Toggles the read-only setting from the row's lock button. The
+        /// connection is closed by the model so the next query reopens it with
+        /// the new mode.
+        @objc private func toggleReadOnly(_ sender: ProfileButton) {
+            guard let id = sender.profileID,
+                  let profile = model.profiles.first(where: { $0.id == id }) else { return }
+            model.setReadOnly(id, !profile.readOnly)
+        }
+
         func syncIfNeeded() {
             if lastRefreshToken != model.treeRefreshToken {
                 lastRefreshToken = model.treeRefreshToken
                 reloadRoots()
                 return
             }
-            let newSignature = model.profiles.map { "\($0.id)|\($0.displayName)" }.joined(separator: ",")
+            let newSignature = model.profiles.map { "\($0.id)|\($0.displayName)|\($0.readOnly)" }.joined(separator: ",")
             if newSignature != signature {
                 signature = newSignature
                 reloadRoots()
@@ -175,7 +191,7 @@ struct SidebarView: NSViewRepresentable {
                 suppressExpansionSaving = false
                 suppressSelectionPublishing = false
             }
-            signature = model.profiles.map { "\($0.id)|\($0.displayName)" }.joined(separator: ",")
+            signature = model.profiles.map { "\($0.id)|\($0.displayName)|\($0.readOnly)" }.joined(separator: ",")
             roots = model.profiles.map { p in
                 TreeItem(
                     node: TreeNode(
@@ -328,6 +344,32 @@ struct SidebarView: NSViewRepresentable {
                 cell.appTooltipText = tip
                 stack.appTooltipText = tip
                 label.appTooltipText = tip
+
+                let readOnly = ProfileButton()
+                readOnly.profileID = profile.id
+                readOnly.isBordered = false
+                readOnly.imagePosition = .imageOnly
+                readOnly.imageScaling = .scaleProportionallyDown
+                readOnly.bezelStyle = .inline
+                readOnly.image = NSImage(
+                    systemSymbolName: profile.readOnly ? "lock.fill" : "lock.open",
+                    accessibilityDescription: nil
+                )
+                readOnly.contentTintColor = profile.readOnly
+                    ? .secondaryLabelColor : .tertiaryLabelColor
+                let readOnlyTip = profile.readOnly
+                    ? L10n.tr("Только чтение включено — нажмите, чтобы разрешить изменения")
+                    : L10n.tr("Только чтение выключено — нажмите, чтобы запретить изменения")
+                readOnly.appTooltipText = readOnlyTip
+                readOnly.setAccessibilityLabel(readOnlyTip)
+                readOnly.target = self
+                readOnly.action = #selector(toggleReadOnly(_:))
+                readOnly.translatesAutoresizingMaskIntoConstraints = false
+                NSLayoutConstraint.activate([
+                    readOnly.widthAnchor.constraint(equalToConstant: 18),
+                    readOnly.heightAnchor.constraint(equalToConstant: 16)
+                ])
+                stack.addArrangedSubview(readOnly)
             }
 
             cell.addSubview(stack)

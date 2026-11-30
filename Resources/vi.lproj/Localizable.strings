@@ -22,6 +22,7 @@
 "SELECT таблицы" = "SELECT * FROM table";
 "SSH включён, но хост не указан. Укажите хост или алиас из ~/.ssh/config — либо выключите SSH в профиле." = "SSH được bật nhưng máy chủ không được chỉ định. Chỉ định máy chủ hoặc bí danh từ ~/.ssh/config - hoặc tắt SSH trong hồ sơ.";
 "SSH не запустился: %@" = "SSH chưa khởi động: %@";
+"SSH-подключение отменено: ключ хоста не подтверждён" = "Kết nối SSH bị hủy: khóa máy chủ chưa được xác minh";
 "SSH-туннель" = "Đường hầm SSH";
 "SSH-туннель не поднялся за 20 секунд" = "Đường hầm SSH không xuất hiện sau 20 giây";
 "Sidecar не запущен" = "Quá trình Java không chạy";
@@ -62,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "URL JDBC chứa mật khẩu";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "URL chứa mật khẩu - nó sẽ kết thúc bằng Profiles.json ở dạng văn bản rõ ràng. Xóa nó khỏi URL và sử dụng trường Mật khẩu.";
+"В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_hosts bị vô hiệu hóa trong cấu hình SSH (không có UserKnownHostsFile). Không thể xác minh khóa máy chủ - hãy bật known_hosts và thử lại.";
 "В названии столбца" = "Trong tiêu đề cột";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "Có những thay đổi chưa được lưu trong trình chỉnh sửa: việc tải từ đĩa sẽ thay thế chúng.";
 "В результате нет столбца первичного ключа «%@»" = "Kết quả là không có cột khóa chính '%@'";
@@ -138,6 +140,7 @@
 "Догрузить следующую страницу строк" = "Tải trang tiếp theo của hàng";
 "Дополнительная вставка" = "Dán nâng cao";
 "Дополнительная вставка…" = "Dán nâng cao…";
+"Доступ" = "Truy cập";
 "Доступ к сохранённым паролям не разрешён" = "Không được phép truy cập vào mật khẩu đã lưu";
 "Другое приложение…" = "Ứng dụng khác…";
 "Дубай" = "Dubai";
@@ -178,6 +181,7 @@
 "Записать изменения в базу данных" = "Viết các thay đổi vào cơ sở dữ liệu";
 "Записей в истории: %@" = "Mục lịch sử: %@";
 "Заполнить" = "Điền vào";
+"Запретить изменение данных и редактирование ячеек результата" = "Ngăn chặn việc thay đổi dữ liệu và chỉnh sửa ô kết quả";
 "Запрос" = "Truy vấn";
 "Запрос %@" = "Truy vấn SQL %@";
 "Запросы" = "Truy vấn";
@@ -192,6 +196,7 @@
 "Изменить размер страницы" = "Thay đổi kích thước trang";
 "Изменить сочетание" = "Thay đổi phím tắt";
 "Изменить…" = "Chỉnh sửa…";
+"Изменяющие запросы и сохранение правок из таблицы запрещены." = "Việc sửa đổi truy vấn và lưu các chỉnh sửa từ bảng đều bị cấm.";
 "Имя" = "Tên";
 "Имя или текст запроса — раскладка не важна" = "Tên truy vấn hoặc văn bản - bố cục bàn phím không quan trọng";
 "Имя отображается в списке подключений." = "Tên xuất hiện trong danh sách kết nối.";
@@ -229,6 +234,7 @@
 "Каталог с файлом config для SSH-подключений" = "Thư mục chứa tệp cấu hình cho kết nối SSH";
 "Киритимати" = "Kiritimati";
 "Ключ (необязательно)" = "Chìa khóa (tùy chọn)";
+"Ключ SSH-хоста «%@» не совпадает с сохранённым в known_hosts. Подключение заблокировано. Если хост действительно переустановлен, удалите старый ключ командой ssh-keygen -R %@." = "Khóa máy chủ SSH \"%@\" không khớp với khóa được lưu trong known_hosts. Kết nối bị chặn. Nếu máy chủ thực sự được cài đặt lại, hãy xóa khóa cũ bằng ssh-keygen -R %@.";
 "Ключ состоит из фиксированного «--» и любого продолжения. Строка считается помеченной, если ключ стоит в самом конце строки; пустое продолжение отключает сочетание." = "Khóa bao gồm một \"--\" cố định và bất kỳ phần tiếp theo nào. Một dòng được coi là được đánh dấu nếu khóa nằm ở cuối dòng; phần tiếp theo trống sẽ vô hiệu hóa sự kết hợp.";
 "Ключ шифрования изменился" = "Khóa mã hóa đã thay đổi";
 "Ключ:" = "Chìa khóa:";
@@ -299,6 +305,7 @@
 "Не удалось открыть файл: %@" = "Không mở được tập tin: %@";
 "Не удалось переименовать файл: %@" = "Không đổi tên được tập tin: %@";
 "Не удалось подключиться: %@" = "Không kết nối được: %@";
+"Не удалось получить ключ SSH-хоста «%@», и его нет в known_hosts. Подключитесь к хосту один раз вручную, чтобы сохранить ключ, и повторите." = "Không lấy được khóa máy chủ SSH '%@' và nó không có trong known_hosts. Kết nối thủ công với máy chủ một lần để lưu khóa và lặp lại.";
 "Не удалось получить столбцы %@" = "Không lấy được cột %@";
 "Не удалось прочитать %@ как текст" = "Không thể đọc %@ dưới dạng văn bản";
 "Не удалось расшифровать сохранённый пароль — введите его заново" = "Không giải mã được mật khẩu đã lưu - vui lòng nhập lại";
@@ -361,6 +368,7 @@
 "Отменить запрос (⌘R)" = "Hủy truy vấn (⌘R)";
 "Отменить несохранённые изменения" = "Hủy các thay đổi chưa được lưu";
 "Отображение — как значение показано в таблице; Редактируемое — в виде, удобном для правки; Как в базе — в исходном представлении драйвера." = "Hiển thị - cách hiển thị giá trị trong bảng; Có thể chỉnh sửa - ở dạng thuận tiện cho việc chỉnh sửa; Như trong cơ sở dữ liệu - trong bản trình bày gốc của trình điều khiển.";
+"Отпечаток ключа:\n%@\n\nСверьте его с отпечатком, который сообщил администратор сервера. Принять ключ и продолжить?" = "Dấu vân tay của chìa khóa:\n%@\n\nKiểm tra nó dựa trên dấu vân tay do quản trị viên máy chủ cung cấp. Chấp nhận chìa khóa và tiếp tục?";
 "Очистить" = "Xóa";
 "Очистить историю" = "Xóa lịch sử";
 "Очистить редактор" = "Xóa trình chỉnh sửa";
@@ -408,6 +416,7 @@
 "Подключение" = "Kết nối";
 "Подключение для текущего скрипта" = "Kết nối cho tập lệnh hiện tại";
 "Подключение к базе: зелёный — активно, серый — нет" = "Kết nối cơ sở dữ liệu: xanh — đang hoạt động, xám — không";
+"Подключение открыто только для чтения — изменение данных запрещено" = "Kết nối ở chế độ chỉ đọc - không thể thay đổi dữ liệu";
 "Подключение успешно" = "Kết nối thành công";
 "Подключение успешно — %@" = "Kết nối thành công — %@";
 "Подключение: %@" = "Kết nối: %@";
@@ -417,6 +426,7 @@
 "Подключено: %@" = "Đã kết nối: %@";
 "Подключиться" = "Kết nối";
 "Подсказка с типом данных отключена" = "Gợi ý loại dữ liệu bị vô hiệu hóa";
+"Подтвердить ключ SSH-хоста «%@»?" = "Xác nhận khóa máy chủ SSH \"%@\"?";
 "Поиск по истории" = "Tìm kiếm theo lịch sử";
 "Показать в Finder" = "Hiển thị trong Trình tìm kiếm";
 "Показать вкладку в Finder" = "Hiển thị tab trong Finder";
@@ -447,6 +457,7 @@
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Khi được bật, các tab đang mở và văn bản của chúng sẽ được lưu trong tabs.json và được khôi phục khi khởi động.";
 "При наведении на название столбца" = "Khi bạn di chuột qua tiêu đề cột";
 "При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Khi mở tập lệnh, hãy tự động đánh dấu văn bản của tham số đầu tiên trong WHERE.";
+"Принять и продолжить" = "Chấp nhận và tiếp tục";
 "Пробел" = "Dấu cách";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Kiểm tra kết nối với các tham số đã nhập mà không lưu chúng";
 "Проверка изменений файлов на диске включена" = "Kiểm tra các thay đổi đối với tệp trên đĩa đã được bật";
@@ -467,6 +478,7 @@
 "Размер шрифта таблицы результатов" = "Kích thước phông chữ lưới kết quả";
 "Размер шрифта: %@ pt" = "Cỡ chữ: %@pt";
 "Размер: %@ pt" = "Kích thước: %@ điểm";
+"Разрешены изменяющие запросы и сохранение правок из таблицы." = "Cho phép sửa đổi truy vấn và lưu các chỉnh sửa từ bảng.";
 "Разрешить DBooyvol доступ к сохранённым паролям" = "Cho phép DBooyvol truy cập vào mật khẩu đã lưu";
 "Разрешить вставку нескольких строк за один раз" = "Cho phép chèn nhiều hàng cùng lúc";
 "Расположить" = "Vị trí";
@@ -525,6 +537,7 @@
 "Снизу слева" = "Dưới cùng bên trái";
 "Снизу справа" = "Dưới cùng bên phải";
 "Содержимое «%@» отличается от сохранённого на диске.\nЗагрузить версию с диска или оставить текст в редакторе?" = "Nội dung của \"%@\" khác với nội dung được lưu trên đĩa.\nTôi nên tải phiên bản từ đĩa hay để lại văn bản trong trình chỉnh sửa?";
+"Соединение потеряно во время выполнения. Результат неизвестен, запрос не повторён." = "Kết nối bị mất trong quá trình thực hiện. Kết quả không rõ, yêu cầu không được lặp lại.";
 "Создать новое подключение" = "Tạo kết nối mới";
 "Создать новое подключение…" = "Tạo kết nối mới...";
 "Создать новый мастер-ключ и заново зашифровать все сохранённые пароли" = "Tạo khóa chính mới và mã hóa lại tất cả mật khẩu đã lưu";
@@ -586,6 +599,11 @@
 "Тип: %@" = "Loại: %@";
 "Токио" = "Tokyo";
 "Только при поиске" = "Chỉ khi tìm kiếm";
+"Только чтение" = "Chỉ đọc";
+"Только чтение включено — изменения данных запрещены" = "Đã bật chỉ đọc - không cho phép thay đổi dữ liệu";
+"Только чтение включено — нажмите, чтобы разрешить изменения" = "Đã bật chỉ đọc - nhấp để cho phép thay đổi";
+"Только чтение выключено — изменение данных разрешено" = "Chỉ đọc bị tắt - cho phép sửa đổi dữ liệu";
+"Только чтение выключено — нажмите, чтобы запретить изменения" = "Chỉ đọc bị tắt - nhấp để tắt các thay đổi";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "Bảng %@ không có khóa chính - không thể lưu các thay đổi";
 "Убрать окно из набора" = "Xóa cửa sổ khỏi bộ";
 "Увеличить шрифт" = "Tăng phông chữ";
@@ -655,6 +673,7 @@
 "встроен clickhouse-jdbc — путь можно не указывать" = "clickhouse-jdbc được tích hợp sẵn - bạn không cần phải chỉ định đường dẫn";
 "встроен postgresql 42.7 — путь можно не указывать" = "postgresql 42.7 được tích hợp sẵn - có thể bỏ qua đường dẫn";
 "встроен sqlite-jdbc — путь можно не указывать" = "sqlite-jdbc được tích hợp sẵn - đường dẫn có thể được bỏ qua";
+"драйвер не подтвердил режим «Только чтение»" = "Trình điều khiển không xác nhận chế độ \"Chỉ đọc\"";
 "из %@" = "của %@";
 "не найден" = "không tìm thấy";
 "проверьте ~/.ssh/config" = "kiểm tra ~/.ssh/config";

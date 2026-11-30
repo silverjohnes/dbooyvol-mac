@@ -22,6 +22,7 @@
 "SELECT таблицы" = "SELECT * FROM table";
 "SSH включён, но хост не указан. Укажите хост или алиас из ~/.ssh/config — либо выключите SSH в профиле." = "SSH etkin ancak ana makine belirtilmemiş. Ana bilgisayarı veya takma adı ~/.ssh/config adresinden belirtin veya profilde SSH'yi devre dışı bırakın.";
 "SSH не запустился: %@" = "SSH başlamadı: %@";
+"SSH-подключение отменено: ключ хоста не подтверждён" = "SSH bağlantısı iptal edildi: Ana bilgisayar anahtarı doğrulanmadı";
 "SSH-туннель" = "SSH tüneli";
 "SSH-туннель не поднялся за 20 секунд" = "SSH tüneli 20 saniye içinde açılmadı";
 "Sidecar не запущен" = "Java işlemi çalışmıyor";
@@ -62,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "JDBC URL'si bir şifre içeriyor";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "URL şifreyi içerir; şifre açık metin olarak profiles.json dosyasında yer alır. URL'den kaldırın ve Şifre alanını kullanın.";
+"В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_host'lar SSH yapılandırmasında devre dışı bırakıldı (UserKnownHostsFile yok). Ana makine anahtarı doğrulaması mümkün değil; bilinen_ana bilgisayarları etkinleştirin ve yeniden deneyin.";
 "В названии столбца" = "Sütun başlığında";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "Düzenleyicide kaydedilmemiş değişiklikler var: diskten yükleme bunların yerini alacak.";
 "В результате нет столбца первичного ключа «%@»" = "Sonuç olarak, '%@' birincil anahtar sütunu yok";
@@ -138,6 +140,7 @@
 "Догрузить следующую страницу строк" = "Satırların sonraki sayfasını yükle";
 "Дополнительная вставка" = "Gelişmiş yapıştırma";
 "Дополнительная вставка…" = "Gelişmiş yapıştırma…";
+"Доступ" = "Erişim";
 "Доступ к сохранённым паролям не разрешён" = "Kayıtlı şifrelere erişime izin verilmiyor";
 "Другое приложение…" = "Diğer uygulama…";
 "Дубай" = "Dubai";
@@ -178,6 +181,7 @@
 "Записать изменения в базу данных" = "Değişiklikleri veritabanına yaz";
 "Записей в истории: %@" = "Geçmiş girişleri: %@";
 "Заполнить" = "Doldur";
+"Запретить изменение данных и редактирование ячеек результата" = "Verileri değiştirmeyi ve sonuç hücrelerini düzenlemeyi önleyin";
 "Запрос" = "Sorgu";
 "Запрос %@" = "SQL sorgusu %@";
 "Запросы" = "Sorgular";
@@ -192,6 +196,7 @@
 "Изменить размер страницы" = "Sayfa boyutunu değiştirin";
 "Изменить сочетание" = "Kısayolu değiştir";
 "Изменить…" = "Düzenle…";
+"Изменяющие запросы и сохранение правок из таблицы запрещены." = "Tablodan sorguları değiştirmek ve düzenlemeleri kaydetmek yasaktır.";
 "Имя" = "İsim";
 "Имя или текст запроса — раскладка не важна" = "Sorgu adı veya metni — klavye düzeni önemli değil";
 "Имя отображается в списке подключений." = "Ad, bağlantılar listesinde görünür.";
@@ -229,6 +234,7 @@
 "Каталог с файлом config для SSH-подключений" = "SSH bağlantıları için yapılandırma dosyasının bulunduğu dizin";
 "Киритимати" = "Kiritimati";
 "Ключ (необязательно)" = "Anahtar (isteğe bağlı)";
+"Ключ SSH-хоста «%@» не совпадает с сохранённым в known_hosts. Подключение заблокировано. Если хост действительно переустановлен, удалите старый ключ командой ssh-keygen -R %@." = "\"%@\" SSH ana bilgisayar anahtarı, bilinen_anasistemlerde depolanan anahtarla eşleşmiyor. Bağlantı engellendi. Ana bilgisayar gerçekten yeniden yüklendiyse, eski anahtarı ssh-keygen -R %@ ile kaldırın.";
 "Ключ состоит из фиксированного «--» и любого продолжения. Строка считается помеченной, если ключ стоит в самом конце строки; пустое продолжение отключает сочетание." = "Anahtar, sabit bir \"--\" ve herhangi bir devamdan oluşur. Anahtar satırın en sonundaysa satır işaretlenmiş sayılır; boş bir devam, kombinasyonu devre dışı bırakır.";
 "Ключ шифрования изменился" = "Şifreleme anahtarı değişti";
 "Ключ:" = "Anahtar:";
@@ -299,6 +305,7 @@
 "Не удалось открыть файл: %@" = "Dosya açılamadı: %@";
 "Не удалось переименовать файл: %@" = "Dosya yeniden adlandırılamadı: %@";
 "Не удалось подключиться: %@" = "Bağlantı başarısız oldu: %@";
+"Не удалось получить ключ SSH-хоста «%@», и его нет в known_hosts. Подключитесь к хосту один раз вручную, чтобы сохранить ключ, и повторите." = "'%@' SSH ana bilgisayar anahtarı alınamadı ve bilinen_anasistemlerde değil. Anahtarı kaydetmek ve işlemi tekrarlamak için ana bilgisayara manuel olarak bir kez bağlanın.";
 "Не удалось получить столбцы %@" = "%@ sütunları alınamadı";
 "Не удалось прочитать %@ как текст" = "%@ metin olarak okunamadı";
 "Не удалось расшифровать сохранённый пароль — введите его заново" = "Kaydedilen şifrenin şifresi çözülemedi - lütfen tekrar girin";
@@ -361,6 +368,7 @@
 "Отменить запрос (⌘R)" = "Sorguyu iptal et (⌘R)";
 "Отменить несохранённые изменения" = "Kaydedilmemiş değişiklikleri sil";
 "Отображение — как значение показано в таблице; Редактируемое — в виде, удобном для правки; Как в базе — в исходном представлении драйвера." = "Ekran - değerin tabloda nasıl gösterildiği; Düzenlenebilir - düzenlemeye uygun bir biçimde; Veritabanında olduğu gibi - sürücünün orijinal temsilinde.";
+"Отпечаток ключа:\n%@\n\nСверьте его с отпечатком, который сообщил администратор сервера. Принять ключ и продолжить?" = "Anahtar Parmak İzi:\n%@\n\nSunucu yöneticisi tarafından sağlanan parmak izini karşılaştırarak kontrol edin. Anahtarı kabul edip devam etmek istiyor musunuz?";
 "Очистить" = "Temizle";
 "Очистить историю" = "Geçmişi temizle";
 "Очистить редактор" = "Düzenleyiciyi temizle";
@@ -408,6 +416,7 @@
 "Подключение" = "Bağlantı";
 "Подключение для текущего скрипта" = "Geçerli komut dosyası için bağlantı";
 "Подключение к базе: зелёный — активно, серый — нет" = "Veritabanı bağlantısı: yeşil — etkin, gri — yok";
+"Подключение открыто только для чтения — изменение данных запрещено" = "Bağlantı salt okunurdur; hiçbir veri değiştirilemez";
 "Подключение успешно" = "Bağlantı başarılı";
 "Подключение успешно — %@" = "Bağlantı başarılı — %@";
 "Подключение: %@" = "Bağlantı: %@";
@@ -417,6 +426,7 @@
 "Подключено: %@" = "Bağlandı: %@";
 "Подключиться" = "Bağlan";
 "Подсказка с типом данных отключена" = "Veri türü ipucu devre dışı bırakıldı";
+"Подтвердить ключ SSH-хоста «%@»?" = "\"%@\" SSH ana bilgisayar anahtarı onaylansın mı?";
 "Поиск по истории" = "Geçmişe göre ara";
 "Показать в Finder" = "Finder'da Göster";
 "Показать вкладку в Finder" = "Sekmeyi Finder'da göster";
@@ -447,6 +457,7 @@
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Etkinleştirildiğinde, açık sekmeler ve metinleri tabs.json dosyasına kaydedilir ve başlangıçta geri yüklenir.";
 "При наведении на название столбца" = "Bir sütun başlığının üzerine geldiğinizde";
 "При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Bir komut dosyasını açarken, WHERE'deki ilk parametrenin metnini otomatik olarak vurgulayın.";
+"Принять и продолжить" = "Kabul et ve devam et";
 "Пробел" = "Boşluk";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Girilen parametrelerle bağlantıyı kaydetmeden kontrol edin";
 "Проверка изменений файлов на диске включена" = "Diskteki dosyalarda değişiklik olup olmadığının kontrol edilmesi etkinleştirildi";
@@ -467,6 +478,7 @@
 "Размер шрифта таблицы результатов" = "Sonuç ızgarası yazı tipi boyutu";
 "Размер шрифта: %@ pt" = "Yazı tipi boyutu: %@ nk";
 "Размер: %@ pt" = "Boyut: %@ nk";
+"Разрешены изменяющие запросы и сохранение правок из таблицы." = "Tablodan sorguların değiştirilmesine ve düzenlemelerin kaydedilmesine izin verilir.";
 "Разрешить DBooyvol доступ к сохранённым паролям" = "DBooyvol'un kayıtlı şifrelere erişmesine izin ver";
 "Разрешить вставку нескольких строк за один раз" = "Aynı anda birden fazla satır eklenmesine izin ver";
 "Расположить" = "Pozisyon";
@@ -525,6 +537,7 @@
 "Снизу слева" = "Sol alt";
 "Снизу справа" = "Sağ alt";
 "Содержимое «%@» отличается от сохранённого на диске.\nЗагрузить версию с диска или оставить текст в редакторе?" = "\"%@\" içeriği diskte depolananlardan farklı.\nSürümü diskten mi yüklemeliyim yoksa metni düzenleyicide mi bırakmalıyım?";
+"Соединение потеряно во время выполнения. Результат неизвестен, запрос не повторён." = "Yürütme sırasında bağlantı kesildi. Sonuç bilinmiyor, istek tekrarlanmadı.";
 "Создать новое подключение" = "Yeni bir bağlantı oluştur";
 "Создать новое подключение…" = "Yeni bir bağlantı oluştur...";
 "Создать новый мастер-ключ и заново зашифровать все сохранённые пароли" = "Yeni bir ana anahtar oluşturun ve kayıtlı tüm şifreleri yeniden şifreleyin";
@@ -586,6 +599,11 @@
 "Тип: %@" = "Tür: %@";
 "Токио" = "Tokyo";
 "Только при поиске" = "Yalnızca arama yaparken";
+"Только чтение" = "Salt okunur";
+"Только чтение включено — изменения данных запрещены" = "Salt okuma etkin - veri değişikliğine izin verilmez";
+"Только чтение включено — нажмите, чтобы разрешить изменения" = "Salt okuma etkin - değişikliklere izin vermek için tıklayın";
+"Только чтение выключено — изменение данных разрешено" = "Salt okuma devre dışı - veri değişikliğine izin verildi";
+"Только чтение выключено — нажмите, чтобы запретить изменения" = "Salt okuma devre dışı bırakıldı - değişiklikleri devre dışı bırakmak için tıklayın";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "%@ tablosunun birincil anahtarı yok - değişiklikler kaydedilemez";
 "Убрать окно из набора" = "Pencereyi kümeden kaldır";
 "Увеличить шрифт" = "Yazı tipini artır";
@@ -655,6 +673,7 @@
 "встроен clickhouse-jdbc — путь можно не указывать" = "clickhouse-jdbc yerleşiktir; yolu belirtmeniz gerekmez";
 "встроен postgresql 42.7 — путь можно не указывать" = "postgresql 42.7 yerleşiktir - yol atlanabilir";
 "встроен sqlite-jdbc — путь можно не указывать" = "sqlite-jdbc yerleşiktir - yol atlanabilir";
+"драйвер не подтвердил режим «Только чтение»" = "Sürücü \"Salt Okunur\" modunu onaylamadı";
 "из %@" = "%@'dan";
 "не найден" = "bulunamadı";
 "проверьте ~/.ssh/config" = "~/.ssh/config'i kontrol edin";

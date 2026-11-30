@@ -48,10 +48,13 @@ public final class Engine {
          *  cursor is still open on this one. */
         final String url;
         final Properties props;
-        Conn(Connection c, String url, Properties props) {
+        /** The profile's read-only setting, enforced for SQL and cell edits. */
+        final boolean readOnly;
+        Conn(Connection c, String url, Properties props, boolean readOnly) {
             this.c = c;
             this.url = url;
             this.props = props;
+            this.readOnly = readOnly;
         }
     }
 
@@ -79,6 +82,7 @@ public final class Engine {
         String database = Json.str(p.get("database"));
         String user = Json.str(p.get("user"));
         String password = Json.str(p.get("password"));
+        boolean readOnly = !p.containsKey("readOnly") || Json.boolOf(p.get("readOnly"));
         String driverPath = Json.str(p.get("driverPath"));
         boolean sid = Json.boolOf(p.get("oracleSid"));
         String urlOverride = Json.str(p.get("url"));
@@ -161,7 +165,11 @@ public final class Engine {
             if (isEmpty(database)) {
                 throw new IllegalArgumentException("Укажите файл базы SQLite (.db / .sqlite)");
             }
-            url = "jdbc:sqlite:" + new File(database.trim()).getAbsolutePath();
+            // `mode=ro` is enforced by SQLite itself. The JDBC driver opens the
+            // file before `setReadOnly` could take effect, so the URL is the
+            // only reliable way to make a SQLite connection read-only.
+            url = "jdbc:sqlite:" + new File(database.trim()).toURI()
+                    + (readOnly ? "?mode=ro" : "");
         } else if ("clickhouse".equals(kind)) {
             url = "jdbc:clickhouse://" + host + ":" + port + "/" + (database == null ? "" : database);
             props.put("socket_timeout", "30000");
@@ -206,22 +214,49 @@ public final class Engine {
             }
             throw e;
         }
-        // ClickHouse has no transactions and SQLite rejects changing read-only
-        // after the connection is open; neither is fatal for the app.
+        // Apply the profile's read-only setting before the first transaction
+        // starts. Drivers that cannot honour it must not be silently treated
+        // as read-only: the client gets readOnlyApplied=false and can refuse
+        // the connection instead of promising a protection that is not there.
+        boolean readOnlyApplied;
+        String readOnlyWarning = null;
+        if ("sqlite".equals(kind)) {
+            readOnlyApplied = true; // enforced by the `mode=ro` URL above
+        } else if (!readOnly) {
+            // A writable connection needs no protection; some drivers reject
+            // setReadOnly(false), which is not a reason to warn.
+            try { c.setReadOnly(false); } catch (Exception ignored) { }
+            readOnlyApplied = true;
+        } else {
+            try {
+                c.setReadOnly(true);
+                readOnlyApplied = c.isReadOnly();
+                if (!readOnlyApplied) {
+                    readOnlyWarning = "Драйвер не подтвердил режим «Только чтение»";
+                }
+            } catch (Exception e) {
+                readOnlyApplied = false;
+                readOnlyWarning = e.getMessage() == null
+                        ? "Драйвер не поддерживает режим «Только чтение»"
+                        : e.getMessage();
+            }
+        }
         if (!"clickhouse".equals(kind) && !"sqlite".equals(kind)) {
             c.setAutoCommit(false);
         } else {
             try { c.setAutoCommit(false); } catch (Exception ignored) { }
         }
-        try { c.setReadOnly(true); } catch (Exception ignored) { }
 
         String id = "c" + (++seq);
-        conns.put(id, new Conn(c, url, props));
+        conns.put(id, new Conn(c, url, props, readOnly));
         Map<String, Object> r = new LinkedHashMap<>();
         r.put("connId", id);
         r.put("serverVersion", c.getMetaData().getDatabaseProductVersion());
         r.put("driver", c.getMetaData().getDriverName() + " " + c.getMetaData().getDriverVersion());
         r.put("user", c.getMetaData().getUserName());
+        r.put("readOnly", readOnly);
+        r.put("readOnlyApplied", readOnlyApplied);
+        if (readOnlyWarning != null) r.put("readOnlyWarning", readOnlyWarning);
         return r;
     }
 
@@ -367,27 +402,52 @@ public final class Engine {
 
     private Connection conn(String id) throws SQLException {
         Conn c = conns.get(id);
-        if (c == null) throw new SQLException("Not connected");
+        if (c == null) throw new NotExecutedException("Not connected");
         if (c.c.isClosed()) {
             conns.remove(id);
-            throw new SQLException("Connection is closed");
+            throw new NotExecutedException("Connection is closed");
         }
         return c.c;
     }
 
     public Map<String, Object> disconnect(Map<String, Object> p) {
         String id = Json.str(p.get("connId"));
-        Conn c = conns.remove(id);
-        if (c != null) {
-            for (Map.Entry<String, Cursor> e : cursors.entrySet()) {
-                if (e.getValue().st != null) { try { e.getValue().st.cancel(); } catch (Exception ignored) { } }
+        // The lock makes disconnect wait for a page that is being read on this
+        // connection, and makes a new query wait until the connection is gone.
+        synchronized (connLock(id)) {
+            Statement active = activeStatements.remove(id);
+            if (active != null) {
+                try { active.cancel(); } catch (Exception ignored) { }
             }
-            try { c.c.rollback(); } catch (Exception ignored) { }
-            try { c.c.close(); } catch (Exception ignored) { }
+
+            // Only this connection's cursors. Cancelling every cursor used to
+            // abort a heavy query running in another tab on another database.
+            List<String> own = new ArrayList<>();
+            for (Map.Entry<String, Cursor> e : cursors.entrySet()) {
+                if (id == null ? e.getValue().connId == null : id.equals(e.getValue().connId)) {
+                    own.add(e.getKey());
+                }
+            }
+            for (String queryId : own) discardCursor(queryId);
+
+            Conn c = conns.remove(id);
+            if (c != null) {
+                try { c.c.rollback(); } catch (Exception ignored) { }
+                try { c.c.close(); } catch (Exception ignored) { }
+            }
         }
         Map<String, Object> r = new LinkedHashMap<>();
         r.put("closed", true);
         return r;
+    }
+
+    /** Closes a cursor without committing: used when its whole connection is
+     *  being disconnected and the transaction is rolled back right after. */
+    private void discardCursor(String queryId) {
+        Cursor cur = cursors.remove(queryId);
+        if (cur == null) return;
+        try { cur.rs.close(); } catch (Exception ignored) { }
+        try { cur.st.close(); } catch (Exception ignored) { }
     }
 
     // ------------------------------------------------------------------- tree
@@ -498,103 +558,17 @@ public final class Engine {
 
     // ------------------------------------------------------------------ query
 
-    /** SQL with named parameters rewritten to `?`, and the names in the order
-     *  the placeholders appear. */
-    private static final class Bound {
-        final String sql;
-        final List<String> names;
-        Bound(String sql, List<String> names) {
-            this.sql = sql;
-            this.names = names;
-        }
-    }
-
     /** Marker for a parameter the caller did not supply. */
     private static final Object MISSING = new Object();
 
     /**
-     * Turns `:name` into `?`, ignoring strings, quoted identifiers, comments
-     * and PostgreSQL dollar-quotes. `::type` casts and `:=` assignments are
-     * not parameters. Throws before execution when a value is missing, which
-     * is clearer than the driver's "not all variables bound".
+     * Turns `:name` into `?` using the dialect-aware {@link SqlBinder}.
+     * Throws before execution when a value is missing, which is clearer than
+     * the driver's "not all variables bound".
      */
-    private static Bound bindPlaceholders(String sql, Map<String, Object> values) throws SQLException {
-        StringBuilder out = new StringBuilder(sql.length() + 8);
-        List<String> names = new ArrayList<>();
-        int n = sql.length();
-        int i = 0;
-        while (i < n) {
-            char c = sql.charAt(i);
-            if (c == '-' && i + 1 < n && sql.charAt(i + 1) == '-') {
-                int end = sql.indexOf('\n', i);
-                if (end < 0) end = n;
-                out.append(sql, i, end);
-                i = end;
-                continue;
-            }
-            if (c == '/' && i + 1 < n && sql.charAt(i + 1) == '*') {
-                int end = sql.indexOf("*/", i + 2);
-                end = end < 0 ? n : end + 2;
-                out.append(sql, i, end);
-                i = end;
-                continue;
-            }
-            if (c == '\'' || c == '"') {
-                int end = i + 1;
-                while (end < n) {
-                    char d = sql.charAt(end);
-                    if (d == c) {
-                        if (end + 1 < n && sql.charAt(end + 1) == c) { end += 2; continue; }
-                        end++;
-                        break;
-                    }
-                    end++;
-                }
-                end = Math.min(end, n);
-                out.append(sql, i, end);
-                i = end;
-                continue;
-            }
-            if (c == '$') {
-                int tagEnd = i + 1;
-                while (tagEnd < n && (Character.isLetterOrDigit(sql.charAt(tagEnd)) || sql.charAt(tagEnd) == '_')) tagEnd++;
-                if (tagEnd < n && sql.charAt(tagEnd) == '$') {
-                    String tag = sql.substring(i, tagEnd + 1);
-                    int end = sql.indexOf(tag, tagEnd + 1);
-                    end = end < 0 ? n : end + tag.length();
-                    out.append(sql, i, end);
-                    i = end;
-                    continue;
-                }
-            }
-            if (c == ':') {
-                if (i + 1 < n && (sql.charAt(i + 1) == ':' || sql.charAt(i + 1) == '=')) {
-                    out.append(sql, i, i + 2);
-                    i += 2;
-                    continue;
-                }
-                int j = i + 1;
-                if (j < n && (Character.isLetter(sql.charAt(j)) || sql.charAt(j) == '_')) {
-                    int k = j + 1;
-                    while (k < n) {
-                        char d = sql.charAt(k);
-                        if (!(Character.isLetterOrDigit(d) || d == '_' || d == '$' || d == '#')) break;
-                        k++;
-                    }
-                    String name = sql.substring(j, k);
-                    if (lookup(values, name) == MISSING) {
-                        throw new SQLException("Не задано значение параметра :" + name);
-                    }
-                    out.append('?');
-                    names.add(name);
-                    i = k;
-                    continue;
-                }
-            }
-            out.append(c);
-            i++;
-        }
-        return new Bound(out.toString(), names);
+    private static SqlBinder.Bound bindPlaceholders(String sql, Map<String, Object> values,
+                                                    String kind, String url) throws SQLException {
+        return SqlBinder.bind(sql, values, SqlBinder.dialectFor(kind, url));
     }
 
     private static Object lookup(Map<String, Object> values, String name) {
@@ -634,11 +608,13 @@ public final class Engine {
         String sql = Json.str(p.get("sql"));
         String kind = Json.str(p.get("kind"));
         Connection c = conn(connId);
+        Conn info = conns.get(connId);
+        String url = info == null ? null : info.url;
 
         Statement st;
         boolean hasBinds;
         try {
-            Bound bound = bindPlaceholders(sql, Json.obj(p.get("params")));
+            SqlBinder.Bound bound = bindPlaceholders(sql, Json.obj(p.get("params")), kind, url);
             hasBinds = !bound.names.isEmpty();
             if (!hasBinds) {
                 st = c.createStatement(ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
@@ -650,7 +626,7 @@ public final class Engine {
             }
         } catch (SQLException e) {
             try { c.rollback(); } catch (Exception ignored) { }
-            throw e;
+            throw e instanceof NotExecutedException ? e : new NotExecutedException(e);
         }
         try { st.setFetchSize("oracle".equals(kind) ? 500 : 1000); } catch (Exception ignored) { }
         long started = System.currentTimeMillis();
@@ -729,7 +705,7 @@ public final class Engine {
         Connection c = DriverManager.getConnection(base.url, base.props);
         try {
             try { c.setReadOnly(true); } catch (Exception ignored) { }
-            Bound bound = bindPlaceholders(sql, Json.obj(p.get("params")));
+            SqlBinder.Bound bound = bindPlaceholders(sql, Json.obj(p.get("params")), kind, base.url);
             try (Statement st = bound.names.isEmpty()
                     ? c.createStatement()
                     : prepared(c, bound, Json.obj(p.get("params")), kind)) {
@@ -749,7 +725,7 @@ public final class Engine {
         }
     }
 
-    private static PreparedStatement prepared(Connection c, Bound bound,
+    private static PreparedStatement prepared(Connection c, SqlBinder.Bound bound,
                                               Map<String, Object> values, String kind) throws SQLException {
         PreparedStatement ps = c.prepareStatement(bound.sql);
         applyBinds(ps, bound.names, values, kind);
@@ -783,10 +759,17 @@ public final class Engine {
             return r;
         }
         synchronized (connLock(cur.connId)) {
-            List<List<String>> rows = readPage(cur, Math.max(1, Math.min(count, MAX_ROWS)));
+            // disconnect() removes and closes cursors under the same lock.
+            Cursor live = cursors.get(queryId);
+            if (live == null) {
+                r.put("rows", new ArrayList<>());
+                r.put("done", true);
+                return r;
+            }
+            List<List<String>> rows = readPage(live, Math.max(1, Math.min(count, MAX_ROWS)));
             r.put("rows", rows);
-            r.put("done", cur.done);
-            if (cur.done) closeCursor(queryId);
+            r.put("done", live.done);
+            if (live.done) closeCursor(queryId);
             return r;
         }
     }
@@ -821,16 +804,20 @@ public final class Engine {
     }
 
     private void closeCursor(String queryId) {
-        Cursor cur = cursors.remove(queryId);
-        if (cur == null) return;
-        try { cur.rs.close(); } catch (Exception ignored) { }
-        try { cur.st.close(); } catch (Exception ignored) { }
-        // Commit only the connection this cursor belongs to. Committing every
-        // open connection here made a closing cursor wait for queries still
-        // running on other connections (pg_sleep in one tab blocked the other).
-        Conn own = conns.get(cur.connId);
-        if (own != null) {
-            try { own.c.commit(); } catch (Exception ignored) { }
+        Cursor found = cursors.get(queryId);
+        if (found == null) return;
+        synchronized (connLock(found.connId)) {
+            Cursor cur = cursors.remove(queryId);
+            if (cur == null) return;
+            try { cur.rs.close(); } catch (Exception ignored) { }
+            try { cur.st.close(); } catch (Exception ignored) { }
+            // Commit only the connection this cursor belongs to. Committing every
+            // open connection here made a closing cursor wait for queries still
+            // running on other connections (pg_sleep in one tab blocked the other).
+            Conn own = conns.get(cur.connId);
+            if (own != null) {
+                try { own.c.commit(); } catch (Exception ignored) { }
+            }
         }
     }
 
@@ -985,6 +972,9 @@ public final class Engine {
         String connId = Json.str(p.get("connId"));
         Conn base = conns.get(connId);
         if (base == null) throw new SQLException("Нет соединения");
+        if (base.readOnly) {
+            throw new SQLException("Подключение открыто только для чтения — изменение данных запрещено");
+        }
 
         String catalog = Json.str(p.get("catalog"));
         String schema = Json.str(p.get("schema"));

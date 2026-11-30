@@ -22,6 +22,7 @@
 "SELECT таблицы" = "SELECT * FROM table";
 "SSH включён, но хост не указан. Укажите хост или алиас из ~/.ssh/config — либо выключите SSH в профиле." = "SSH est activé, mais l'hôte n'est pas spécifié. Spécifiez l'hôte ou l'alias depuis ~/.ssh/config - ou désactivez SSH dans le profil.";
 "SSH не запустился: %@" = "SSH n'a pas démarré : %@";
+"SSH-подключение отменено: ключ хоста не подтверждён" = "Connexion SSH annulée : clé d'hôte non vérifiée";
 "SSH-туннель" = "Tunnel SSH";
 "SSH-туннель не поднялся за 20 секунд" = "Le tunnel SSH n'est pas apparu en 20 secondes";
 "Sidecar не запущен" = "Le processus Java n'est pas en cours d'exécution";
@@ -62,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "L'URL JDBC contient un mot de passe";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "L'URL contient le mot de passe - elle se retrouvera dans profiles.json en texte clair. Supprimez-le de l'URL et utilisez le champ Mot de passe.";
+"В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Les hôtes_connus sont désactivés dans la configuration SSH (UserKnownHostsFile none). La vérification de la clé d'hôte n'est pas possible - activez known_hosts et réessayez.";
 "В названии столбца" = "Dans l'en-tête de la colonne";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "Il y a des modifications non enregistrées dans l'éditeur : le chargement depuis le disque les remplacera.";
 "В результате нет столбца первичного ключа «%@»" = "Par conséquent, il n'y a pas de colonne de clé primaire '%@'";
@@ -138,6 +140,7 @@
 "Догрузить следующую страницу строк" = "Charger la page de lignes suivante";
 "Дополнительная вставка" = "Collage avancé";
 "Дополнительная вставка…" = "Collage avancé…";
+"Доступ" = "Accès";
 "Доступ к сохранённым паролям не разрешён" = "L'accès aux mots de passe enregistrés n'est pas autorisé";
 "Другое приложение…" = "Autre application…";
 "Дубай" = "Dubaï";
@@ -178,6 +181,7 @@
 "Записать изменения в базу данных" = "Écrire les modifications dans la base de données";
 "Записей в истории: %@" = "Entrées de l'historique : %@";
 "Заполнить" = "Remplir";
+"Запретить изменение данных и редактирование ячеек результата" = "Empêcher la modification des données et la modification des cellules de résultat";
 "Запрос" = "Requête";
 "Запрос %@" = "Requête SQL %@";
 "Запросы" = "Requêtes";
@@ -192,6 +196,7 @@
 "Изменить размер страницы" = "Changer la taille de la page";
 "Изменить сочетание" = "Changer de raccourci";
 "Изменить…" = "Modifier…";
+"Изменяющие запросы и сохранение правок из таблицы запрещены." = "La modification des requêtes et l'enregistrement des modifications de la table sont interdits.";
 "Имя" = "Nom";
 "Имя или текст запроса — раскладка не важна" = "Nom ou texte de la requête : la disposition du clavier n'a pas d'importance";
 "Имя отображается в списке подключений." = "Le nom apparaît dans la liste des connexions.";
@@ -229,6 +234,7 @@
 "Каталог с файлом config для SSH-подключений" = "Répertoire avec le fichier de configuration pour les connexions SSH";
 "Киритимати" = "Kiritimati";
 "Ключ (необязательно)" = "Clé (facultatif)";
+"Ключ SSH-хоста «%@» не совпадает с сохранённым в known_hosts. Подключение заблокировано. Если хост действительно переустановлен, удалите старый ключ командой ssh-keygen -R %@." = "La clé d'hôte SSH « %@ » ne correspond pas à celle stockée dans known_hosts. La connexion est bloquée. Si l'hôte est effectivement réinstallé, supprimez l'ancienne clé avec ssh-keygen -R %@.";
 "Ключ состоит из фиксированного «--» и любого продолжения. Строка считается помеченной, если ключ стоит в самом конце строки; пустое продолжение отключает сочетание." = "La clé se compose d'un \"--\" fixe et d'une éventuelle continuation. Une ligne est considérée comme marquée si la clé est à la toute fin de la ligne ; une continuation vide désactive la combinaison.";
 "Ключ шифрования изменился" = "La clé de cryptage a changé";
 "Ключ:" = "Clé :";
@@ -299,6 +305,7 @@
 "Не удалось открыть файл: %@" = "Échec de l'ouverture du fichier : %@";
 "Не удалось переименовать файл: %@" = "Échec du renommage du fichier : %@";
 "Не удалось подключиться: %@" = "Échec de la connexion : %@";
+"Не удалось получить ключ SSH-хоста «%@», и его нет в known_hosts. Подключитесь к хосту один раз вручную, чтобы сохранить ключ, и повторите." = "Échec de l'obtention de la clé d'hôte SSH '%@' et elle ne se trouve pas dans known_hosts. Connectez-vous manuellement à l'hôte une fois pour enregistrer la clé et répétez.";
 "Не удалось получить столбцы %@" = "Échec de l'obtention des colonnes %@";
 "Не удалось прочитать %@ как текст" = "Impossible de lire %@ sous forme de texte";
 "Не удалось расшифровать сохранённый пароль — введите его заново" = "Échec du déchiffrement du mot de passe enregistré : veuillez le saisir à nouveau";
@@ -361,6 +368,7 @@
 "Отменить запрос (⌘R)" = "Annuler la requête (⌘R)";
 "Отменить несохранённые изменения" = "Supprimer les modifications non enregistrées";
 "Отображение — как значение показано в таблице; Редактируемое — в виде, удобном для правки; Как в базе — в исходном представлении драйвера." = "Affichage - comment la valeur est affichée dans le tableau ; Modifiable - sous une forme pratique pour l'édition ; Comme dans la base de données - dans la représentation originale du conducteur.";
+"Отпечаток ключа:\n%@\n\nСверьте его с отпечатком, который сообщил администратор сервера. Принять ключ и продолжить?" = "Empreinte digitale clé :\n%@\n\nVérifiez-le par rapport à l'empreinte digitale fournie par l'administrateur du serveur. Accepter la clé et continuer ?";
 "Очистить" = "Effacer";
 "Очистить историю" = "Effacer l'historique";
 "Очистить редактор" = "Effacer l'éditeur";
@@ -408,6 +416,7 @@
 "Подключение" = "Connexion";
 "Подключение для текущего скрипта" = "Connexion pour le script actuel";
 "Подключение к базе: зелёный — активно, серый — нет" = "Connexion à la base de données : vert – actif, gris – aucun";
+"Подключение открыто только для чтения — изменение данных запрещено" = "La connexion est en lecture seule - aucune donnée ne peut être modifiée";
 "Подключение успешно" = "Connexion réussie";
 "Подключение успешно — %@" = "Connexion réussie — %@";
 "Подключение: %@" = "Connexion : %@";
@@ -417,6 +426,7 @@
 "Подключено: %@" = "Connecté : %@";
 "Подключиться" = "Se connecter";
 "Подсказка с типом данных отключена" = "Indice de type de données désactivé";
+"Подтвердить ключ SSH-хоста «%@»?" = "Confirmer la clé d'hôte SSH « %@ » ?";
 "Поиск по истории" = "Recherche par historique";
 "Показать в Finder" = "Afficher dans le Finder";
 "Показать вкладку в Finder" = "Afficher l'onglet dans le Finder";
@@ -447,6 +457,7 @@
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Lorsqu'ils sont activés, les onglets ouverts et leur texte sont enregistrés dans tabs.json et restaurés au démarrage.";
 "При наведении на название столбца" = "Lorsque vous survolez le titre d'une colonne";
 "При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Lors de l'ouverture d'un script, met automatiquement en surbrillance le texte du premier paramètre dans WHERE.";
+"Принять и продолжить" = "Accepter et continuer";
 "Пробел" = "Espace";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Vérifiez la connexion avec les paramètres saisis sans les enregistrer";
 "Проверка изменений файлов на диске включена" = "La vérification des modifications apportées aux fichiers sur le disque est activée";
@@ -467,6 +478,7 @@
 "Размер шрифта таблицы результатов" = "Taille de la police de la grille de résultats";
 "Размер шрифта: %@ pt" = "Taille de la police : %@ pt";
 "Размер: %@ pt" = "Taille : %@ pt";
+"Разрешены изменяющие запросы и сохранение правок из таблицы." = "La modification des requêtes et l'enregistrement des modifications à partir de la table sont autorisés.";
 "Разрешить DBooyvol доступ к сохранённым паролям" = "Autoriser DBooyvol à accéder aux mots de passe enregistrés";
 "Разрешить вставку нескольких строк за один раз" = "Autoriser l'insertion de plusieurs lignes à la fois";
 "Расположить" = "Poste";
@@ -525,6 +537,7 @@
 "Снизу слева" = "En bas à gauche";
 "Снизу справа" = "En bas à droite";
 "Содержимое «%@» отличается от сохранённого на диске.\nЗагрузить версию с диска или оставить текст в редакторе?" = "Le contenu de \"%@\" est différent de celui stocké sur le disque.\nDois-je charger la version depuis le disque ou laisser le texte dans l'éditeur ?";
+"Соединение потеряно во время выполнения. Результат неизвестен, запрос не повторён." = "La connexion a été perdue lors de l'exécution. Le résultat est inconnu, la demande n'a pas été répétée.";
 "Создать новое подключение" = "Créer une nouvelle connexion";
 "Создать новое подключение…" = "Créer une nouvelle connexion...";
 "Создать новый мастер-ключ и заново зашифровать все сохранённые пароли" = "Créez une nouvelle clé principale et chiffrez à nouveau tous les mots de passe enregistrés";
@@ -586,6 +599,11 @@
 "Тип: %@" = "Tapez : %@";
 "Токио" = "Tokyo";
 "Только при поиске" = "Uniquement lors de la recherche";
+"Только чтение" = "Lecture seule";
+"Только чтение включено — изменения данных запрещены" = "Lecture seule activée - aucune modification de données autorisée";
+"Только чтение включено — нажмите, чтобы разрешить изменения" = "Lecture seule activée - cliquez pour autoriser les modifications";
+"Только чтение выключено — изменение данных разрешено" = "Lecture seule désactivée - modification des données autorisée";
+"Только чтение выключено — нажмите, чтобы запретить изменения" = "Lecture seule désactivée - cliquez pour désactiver les modifications";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "La table %@ n'a pas de clé primaire - les modifications ne peuvent pas être enregistrées";
 "Убрать окно из набора" = "Supprimer la fenêtre de l'ensemble";
 "Увеличить шрифт" = "Augmenter la police";
@@ -655,6 +673,7 @@
 "встроен clickhouse-jdbc — путь можно не указывать" = "clickhouse-jdbc est intégré - vous n'avez pas besoin de spécifier le chemin";
 "встроен postgresql 42.7 — путь можно не указывать" = "postgresql 42.7 est intégré - le chemin peut être omis";
 "встроен sqlite-jdbc — путь можно не указывать" = "sqlite-jdbc est intégré - le chemin peut être omis";
+"драйвер не подтвердил режим «Только чтение»" = "Le pilote n'a pas confirmé le mode \"Lecture seule\"";
 "из %@" = "de %@";
 "не найден" = "pas trouvé";
 "проверьте ~/.ssh/config" = "vérifiez ~/.ssh/config";

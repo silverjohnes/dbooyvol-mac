@@ -7,6 +7,10 @@ struct SidecarError: LocalizedError {
     /// Set when the JVM or the server connection is gone; avoids matching on
     /// translated message text.
     var lost: Bool = false
+    /// `false` only when the sidecar proves that the statement never reached the
+    /// database driver, so a retry cannot repeat a side effect. `nil` means the
+    /// outcome is unknown and the request must not be retried.
+    var executed: Bool? = nil
 
     var errorDescription: String? { message }
 
@@ -124,7 +128,8 @@ final class SidecarClient {
             callback(.failure(SidecarError(
                 message: err["message"] as? String ?? L10n.tr("Неизвестная ошибка"),
                 sqlState: err["sqlState"] as? String,
-                code: (err["code"] as? NSNumber)?.intValue
+                code: (err["code"] as? NSNumber)?.intValue,
+                executed: (err["executed"] as? NSNumber)?.boolValue
             )))
         }
     }
@@ -140,7 +145,13 @@ final class SidecarClient {
     }
 
     func call(_ method: String, _ params: [String: Any] = [:]) async throws -> [String: Any] {
-        try start()
+        do {
+            try start()
+        } catch var e as SidecarError {
+            // Nothing was sent: a retry cannot repeat a side effect.
+            e.executed = false
+            throw e
+        }
         let id: Int = {
             lock.lock(); defer { lock.unlock() }
             seq += 1
@@ -163,7 +174,8 @@ final class SidecarClient {
             lock.unlock()
 
             guard let handle else {
-                continuation.resume(throwing: SidecarError(message: L10n.tr("Sidecar не запущен"), lost: true))
+                continuation.resume(throwing: SidecarError(
+                    message: L10n.tr("Sidecar не запущен"), lost: true, executed: false))
                 return
             }
             do {

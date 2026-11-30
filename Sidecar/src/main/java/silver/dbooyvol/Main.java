@@ -52,11 +52,12 @@ public final class Main {
 
     private static void handle(String raw, PrintStream out) {
         Object id = null;
+        String method = null;
         Map<String, Object> response = new LinkedHashMap<>();
         try {
             Map<String, Object> req = Json.obj(Json.parse(raw));
             id = req.get("id");
-            String method = Json.str(req.get("method"));
+            method = Json.str(req.get("method"));
             Map<String, Object> params = Json.obj(req.get("params"));
 
             Map<String, Object> result;
@@ -79,14 +80,31 @@ public final class Main {
             response.put("ok", true);
             response.put("result", result);
         } catch (Throwable t) {
+            Map<String, Object> err = error(t);
+            // A failed connect never reached any SQL, so a reconnect and retry
+            // is safe. For a query only an explicit NotExecutedException
+            // guarantees that the driver never saw the statement.
+            if ("connect".equals(method) || notExecuted(t)) {
+                err.put("executed", false);
+            }
             response.put("id", id);
             response.put("ok", false);
-            response.put("error", error(t));
+            response.put("error", err);
         }
         synchronized (OUT_LOCK) {
             out.println(Json.write(response));
             out.flush();
         }
+    }
+
+    private static boolean notExecuted(Throwable t) {
+        Throwable cur = t;
+        int guard = 0;
+        while (cur != null && guard++ < 10) {
+            if (cur instanceof NotExecutedException) return true;
+            cur = cur.getCause();
+        }
+        return false;
     }
 
     private static Map<String, Object> error(Throwable t) {

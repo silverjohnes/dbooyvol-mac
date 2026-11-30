@@ -94,70 +94,13 @@ enum SQLText {
     /// Named bind parameters (`:name`) outside strings and comments, in order of
     /// first appearance. PostgreSQL casts (`::type`) and assignments (`:=`) are
     /// not parameters.
-    static func parameters(in sql: String) -> [String] {
-        let ns = sql as NSString
-        var names: [String] = []
-        var seen = Set<String>()
-        var i = 0
-        let n = ns.length
-
-        func isWordStart(_ c: unichar) -> Bool {
-            (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 95
-        }
-        func isWord(_ c: unichar) -> Bool {
-            isWordStart(c) || (c >= 48 && c <= 57) || c == 36 || c == 35
-        }
-
-        while i < n {
-            let c = ns.character(at: i)
-            if c == 45, i + 1 < n, ns.character(at: i + 1) == 45 {
-                while i < n, ns.character(at: i) != 10 { i += 1 }
-                continue
-            }
-            if c == 47, i + 1 < n, ns.character(at: i + 1) == 42 {
-                i += 2
-                while i + 1 < n, !(ns.character(at: i) == 42 && ns.character(at: i + 1) == 47) { i += 1 }
-                i = min(i + 2, n)
-                continue
-            }
-            if c == 36, let tag = dollarTag(ns, at: i) {
-                let close = "$\(tag)$"
-                let searchRange = NSRange(location: i + close.count, length: max(0, n - i - close.count))
-                let found = ns.range(of: close, options: [], range: searchRange)
-                i = found.location == NSNotFound ? n : found.location + found.length
-                continue
-            }
-            if c == 39 || c == 34 {
-                let quote = c
-                i += 1
-                while i < n {
-                    let d = ns.character(at: i)
-                    if d == quote {
-                        if i + 1 < n, ns.character(at: i + 1) == quote { i += 2; continue }
-                        i += 1
-                        break
-                    }
-                    i += 1
-                }
-                continue
-            }
-            if c == 58 { // :
-                if i + 1 < n {
-                    let next = ns.character(at: i + 1)
-                    if next == 58 || next == 61 { i += 2; continue } // :: cast, := assignment
-                    if isWordStart(next) {
-                        var j = i + 2
-                        while j < n, isWord(ns.character(at: j)) { j += 1 }
-                        let name = ns.substring(with: NSRange(location: i + 1, length: j - i - 1))
-                        if seen.insert(name.lowercased()).inserted { names.append(name) }
-                        i = j
-                        continue
-                    }
-                }
-            }
-            i += 1
-        }
-        return names
+    ///
+    /// The scan is dialect-aware and must stay in step with `SqlBinder.java`:
+    /// MySQL treats `#` as a comment and backticks as identifiers, SQL Server
+    /// quotes with `[ ]`, Oracle has `q'[...]'`, and PostgreSQL dollar-quotes
+    /// and `E'...'` strings are skipped.
+    static func parameters(in sql: String, dialect: SQLDialect = .generic) -> [String] {
+        SQLParameters.names(in: sql, dialect: dialect)
     }
 
     /// Words that end a WHERE clause. A quoted value after one of them belongs

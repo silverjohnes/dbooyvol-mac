@@ -221,6 +221,19 @@ final class AppModel: ObservableObject {
         AppSettings.registerDefaults()
         AppPaths.tightenPermissions()
         SecretStore.purgeLegacy()
+        // A first-time SSH host is confirmed with its fingerprint; a changed
+        // key never reaches this dialog because the tunnel blocks it first.
+        SSHTunnel.confirmHostKey = { host, fingerprints in
+            let alert = NSAlert()
+            alert.alertStyle = .warning
+            alert.messageText = L10n.fmt("Подтвердить ключ SSH-хоста «%@»?", host)
+            alert.informativeText = L10n.fmt(
+                "Отпечаток ключа:\n%@\n\nСверьте его с отпечатком, который сообщил администратор сервера. Принять ключ и продолжить?",
+                fingerprints)
+            alert.addButton(withTitle: L10n.tr("Принять и продолжить"))
+            alert.addButton(withTitle: L10n.tr("Отмена"))
+            return alert.runModal() == .alertFirstButtonReturn
+        }
         profiles = ProfilesStore.load()
         if let saved = AppSettings.selectedProfileID,
            profiles.contains(where: { $0.id == saved }) {
@@ -314,6 +327,19 @@ final class AppModel: ObservableObject {
         }
         if activeProfileID == nil { activeProfileID = p.id }
         persist()
+    }
+
+    /// Flips the profile's read-only setting. A live JDBC connection keeps the
+    /// mode it was opened with, so it is closed and reopened on next use.
+    func setReadOnly(_ id: UUID, _ value: Bool) {
+        guard let idx = profiles.firstIndex(where: { $0.id == id }) else { return }
+        guard profiles[idx].readOnly != value else { return }
+        profiles[idx].readOnly = value
+        disconnect(id)
+        persist()
+        status = value
+            ? L10n.tr("Только чтение включено — изменения данных запрещены")
+            : L10n.tr("Только чтение выключено — изменение данных разрешено")
     }
 
     func deleteProfile(_ id: UUID) {
@@ -1050,7 +1076,10 @@ final class AppModel: ObservableObject {
 
         // Ask for `:name` values before switching to the running state, so the
         // dialog is not hidden behind a spinner.
-        let parameterNames = SQLText.parameters(in: text)
+        let parameterNames = SQLText.parameters(
+            in: text,
+            dialect: SQLDialect.forKind(profile.kind.rawValue, jdbcURL: profile.jdbcUrl)
+        )
         var bindValuesForRun: [String: Any] = [:]
         if !parameterNames.isEmpty {
             guard let entered = promptForBindValues(parameterNames, profile: profile) else { return }
@@ -1105,6 +1134,9 @@ final class AppModel: ObservableObject {
                     } else {
                         status = Self.runStatus(rows: r.rows.count, done: r.done,
                                                 durationMs: r.durationMs, total: nil)
+                    }
+                    if profile.readOnly, !s.readOnlyApplied {
+                        status += " · " + L10n.tr("драйвер не подтвердил режим «Только чтение»")
                     }
                 }
                 appendHistory(profile: profile, sql: text, result: r, error: nil)
@@ -2615,8 +2647,16 @@ final class AppModel: ObservableObject {
         return !r.editedCells.isEmpty || !r.insertedRowIDs.isEmpty
     }
 
+    /// The profile behind the visible result, if it forbids writes.
+    var isResultReadOnly: Bool {
+        guard let r = result else { return false }
+        let id = r.profileID ?? activeScriptProfileID
+        return profiles.first(where: { $0.id == id })?.readOnly ?? false
+    }
+
     var canSaveResultEdits: Bool {
-        hasPendingResultEdits && (resultEditPhase == .pending || resultEditPhase == .failed)
+        hasPendingResultEdits && !isResultReadOnly
+            && (resultEditPhase == .pending || resultEditPhase == .failed)
     }
 
     var canCancelResultEdits: Bool {
@@ -2672,6 +2712,10 @@ final class AppModel: ObservableObject {
 
     func pasteSelection(settings: GridPasteSettings) {
         guard resultEditPhase != .saving else { return }
+        guard !isResultReadOnly else {
+            status = L10n.tr("Подключение открыто только для чтения — изменение данных запрещено")
+            return
+        }
         guard var r = result, !r.columns.isEmpty else {
             status = L10n.tr("Нет данных для вставки")
             return
@@ -2741,6 +2785,10 @@ final class AppModel: ObservableObject {
     /// memory until the user presses "Сохранить".
     func setResultCell(row: Int, column: Int, value: String?) {
         guard resultEditPhase != .saving else { return }
+        guard !isResultReadOnly else {
+            status = L10n.tr("Подключение открыто только для чтения — изменение данных запрещено")
+            return
+        }
         guard var r = result,
               row >= 0, row < displayedRowCount,
               column >= 0, column < r.columns.count else { return }
@@ -2844,6 +2892,10 @@ final class AppModel: ObservableObject {
         guard let profileID = r.profileID ?? activeScriptProfileID,
               let profile = profiles.first(where: { $0.id == profileID }) else {
             failResultEdit("Не удалось определить подключение результата")
+            return
+        }
+        guard !profile.readOnly else {
+            failResultEdit(L10n.tr("Подключение открыто только для чтения — изменение данных запрещено"))
             return
         }
 
