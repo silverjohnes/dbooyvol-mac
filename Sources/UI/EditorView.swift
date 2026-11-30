@@ -31,6 +31,10 @@ final class SQLTextView: NSTextView {
     private var verticalShiftHeld = false
     /// Guards selection changes made by this class from resetting the column.
     private var isVerticalMove = false
+    /// Word selected by the second click of a double click. While the button
+    /// stays down, dragging extends the selection by whole words instead of
+    /// letting AppKit replace it with the word under the cursor.
+    private var wordDrag: NSRange?
 
     override func becomeFirstResponder() -> Bool {
         let accepted = super.becomeFirstResponder()
@@ -410,6 +414,9 @@ final class SQLTextView: NSTextView {
 
     override func mouseDown(with event: NSEvent) {
         hideCompletion()
+        // A new press always ends a previous word-drag gesture, even if its
+        // mouse-up was lost (for example when the window was deactivated).
+        wordDrag = nil
         // AppKit's triple-click does not call selectionRange(forProposedRange:)
         // with .selectByParagraph; it jumps straight to the paragraph. Use the
         // caret/word placed by the previous click and select the literal instead.
@@ -417,6 +424,19 @@ final class SQLTextView: NSTextView {
            let inner = literalContentsRange(at: selectedRange().location) {
             window?.makeFirstResponder(self)
             setSelectedRange(inner)
+            return
+        }
+        // A double click selects a word. Take over the rest of the gesture:
+        // AppKit's own word tracking replaces the selection with the word under
+        // the cursor, while the user expects the highlighted area to grow.
+        if event.clickCount == 2,
+           event.modifierFlags.intersection([.shift, .option, .command, .control]).isEmpty {
+            window?.makeFirstResponder(self)
+            let point = convert(event.locationInWindow, from: nil)
+            let index = characterIndexForInsertion(at: point)
+            let word = wordRange(at: index) ?? NSRange(location: index, length: 0)
+            setSelectedRange(word)
+            wordDrag = word
             return
         }
         // Pressing inside a selection normally starts drag-and-drop of the
@@ -435,6 +455,31 @@ final class SQLTextView: NSTextView {
         desiredColumnX = nil
         verticalShiftAnchor = nil
         super.mouseDown(with: event)
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard let anchorWord = wordDrag else {
+            super.mouseDragged(with: event)
+            return
+        }
+        _ = autoscroll(with: event)
+        let point = convert(event.locationInWindow, from: nil)
+        let index = characterIndexForInsertion(at: point)
+        // Snap the moving end to a whole word, then select everything between
+        // the original word and it. This keeps the area growing instead of
+        // replacing it with the word currently under the cursor.
+        let target = wordRange(at: index) ?? NSRange(location: index, length: 0)
+        let start = min(anchorWord.location, target.location)
+        let end = max(NSMaxRange(anchorWord), NSMaxRange(target))
+        setSelectedRange(NSRange(location: start, length: end - start))
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        if wordDrag != nil {
+            wordDrag = nil
+            return
+        }
+        super.mouseUp(with: event)
     }
 
     override func selectParagraph(_ sender: Any?) {
