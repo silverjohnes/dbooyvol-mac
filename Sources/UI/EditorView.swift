@@ -419,6 +419,19 @@ final class SQLTextView: NSTextView {
             setSelectedRange(inner)
             return
         }
+        // Pressing inside a selection normally starts drag-and-drop of the
+        // selected text, so dragging cannot extend the selection. Collapse to
+        // the clicked character first and let AppKit track a regular drag;
+        // otherwise a drag silently moves the selected text instead.
+        if event.clickCount == 1,
+           event.modifierFlags.intersection([.shift, .option, .command, .control]).isEmpty,
+           selectedRange().length > 0 {
+            let point = convert(event.locationInWindow, from: nil)
+            let index = characterIndexForInsertion(at: point)
+            if NSLocationInRange(index, selectedRange()) {
+                setSelectedRange(NSRange(location: index, length: 0))
+            }
+        }
         desiredColumnX = nil
         verticalShiftAnchor = nil
         super.mouseDown(with: event)
