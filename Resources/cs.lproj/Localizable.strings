@@ -63,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "Adresa URL JDBC obsahuje heslo";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "Adresa URL obsahuje heslo – skončí v profiles.json jako prostý text. Odstraňte jej z adresy URL a použijte pole Heslo.";
+"В запросе нет значения для выделения" = "Žádná hodnota k výběru v dotazu";
 "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_hosts jsou v konfiguraci SSH zakázány (UserKnownHostsFile žádný). Ověření klíče hostitele není možné – povolte známé_hostitele a zkuste to znovu.";
 "В названии столбца" = "V záhlaví sloupce";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "V editoru jsou neuložené změny: načtení z disku je nahradí.";
@@ -456,7 +457,7 @@
 "Предыдущее совпадение (⇧↩)" = "Předchozí zápas (⇧↩)";
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Když je tato možnost povolena, otevřené karty a jejich text se ukládají do souboru tabs.json a při spuštění se obnoví.";
 "При наведении на название столбца" = "Když umístíte ukazatel myši na název sloupce";
-"При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Při otevírání skriptu automaticky zvýrazněte text prvního parametru v WHERE.";
+"При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка»." = "Při otevírání skriptu automaticky zvýrazněte text prvního parametru v WHERE. Stejnou funkci lze vyvolat klávesovou zkratkou z nabídky Úpravy.";
 "Принять и продолжить" = "Přijmout a pokračovat";
 "Пробел" = "Mezerník";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Zkontrolujte spojení se zadanými parametry bez jejich uložení";
@@ -618,6 +619,7 @@
 "Українська" = "Ukrajinský";
 "Уменьшить шрифт" = "Zmenšit písmo";
 "Умное выделение" = "Chytrý výběr";
+"Умное выделение значения" = "Vyberte chytrou hodnotu";
 "Уникальный ключ" = "Jedinečný klíč";
 "Уникальный ключ не определён" = "Jedinečný klíč nebyl určen";
 "Уникальный ключ: %@(%@)" = "Jedinečný klíč: %@(%@)";

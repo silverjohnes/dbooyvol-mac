@@ -63,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "JDBC URL'si bir şifre içeriyor";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "URL şifreyi içerir; şifre açık metin olarak profiles.json dosyasında yer alır. URL'den kaldırın ve Şifre alanını kullanın.";
+"В запросе нет значения для выделения" = "Sorguda seçilecek değer yok";
 "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_host'lar SSH yapılandırmasında devre dışı bırakıldı (UserKnownHostsFile yok). Ana makine anahtarı doğrulaması mümkün değil; bilinen_ana bilgisayarları etkinleştirin ve yeniden deneyin.";
 "В названии столбца" = "Sütun başlığında";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "Düzenleyicide kaydedilmemiş değişiklikler var: diskten yükleme bunların yerini alacak.";
@@ -456,7 +457,7 @@
 "Предыдущее совпадение (⇧↩)" = "Önceki maç (⇧↩)";
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Etkinleştirildiğinde, açık sekmeler ve metinleri tabs.json dosyasına kaydedilir ve başlangıçta geri yüklenir.";
 "При наведении на название столбца" = "Bir sütun başlığının üzerine geldiğinizde";
-"При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Bir komut dosyasını açarken, WHERE'deki ilk parametrenin metnini otomatik olarak vurgulayın.";
+"При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка»." = "Bir komut dosyasını açarken, WHERE'deki ilk parametrenin metnini otomatik olarak vurgulayın. Aynı işlev Düzen menüsünden bir kısayol tuşuyla da çağrılabilir.";
 "Принять и продолжить" = "Kabul et ve devam et";
 "Пробел" = "Boşluk";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Girilen parametrelerle bağlantıyı kaydetmeden kontrol edin";
@@ -618,6 +619,7 @@
 "Українська" = "Ukraynaca";
 "Уменьшить шрифт" = "Yazı tipini azalt";
 "Умное выделение" = "Akıllı seçim";
+"Умное выделение значения" = "Akıllı değer seçin";
 "Уникальный ключ" = "Benzersiz anahtar";
 "Уникальный ключ не определён" = "Benzersiz anahtar belirlenmedi";
 "Уникальный ключ: %@(%@)" = "Benzersiz anahtar: %@(%@)";

@@ -63,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "JDBC URL innehåller ett lösenord";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "URL:en innehåller lösenordet – det kommer att hamna i profiles.json i klartext. Ta bort den från URL:en och använd fältet Lösenord.";
+"В запросе нет значения для выделения" = "Inget värde att välja i frågan";
 "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_hosts är inaktiverade i SSH-konfigurationen (UserKnownHostsFile ingen). Värdnyckelverifiering är inte möjlig - aktivera known_hosts och försök igen.";
 "В названии столбца" = "I kolumnrubriken";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "Det finns osparade ändringar i editorn: laddning från disk kommer att ersätta dem.";
@@ -456,7 +457,7 @@
 "Предыдущее совпадение (⇧↩)" = "Föregående match (⇧↩)";
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "När det är aktiverat sparas öppna flikar och deras text i tabs.json och återställs vid start.";
 "При наведении на название столбца" = "När du håller muspekaren över en kolumnrubrik";
-"При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "När du öppnar ett skript markerar du automatiskt texten för den första parametern i WHERE.";
+"При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка»." = "När du öppnar ett skript markerar du automatiskt texten för den första parametern i WHERE. Samma funktion kan tas fram med en snabbtangent från menyn Redigera.";
 "Принять и продолжить" = "Acceptera och fortsätt";
 "Пробел" = "Mellanslag";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Kontrollera anslutningen med de angivna parametrarna utan att spara dem";
@@ -618,6 +619,7 @@
 "Українська" = "Ukrainska";
 "Уменьшить шрифт" = "Minska teckensnittet";
 "Умное выделение" = "Smart val";
+"Умное выделение значения" = "Välj smart värde";
 "Уникальный ключ" = "Unik nyckel";
 "Уникальный ключ не определён" = "Unik nyckel ej fastställd";
 "Уникальный ключ: %@(%@)" = "Unik nyckel: %@(%@)";

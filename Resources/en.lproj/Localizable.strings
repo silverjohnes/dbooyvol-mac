@@ -63,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "The JDBC URL contains a password";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "The URL contains the password - it will end up in profiles.json in clear text. Remove it from the URL and use the Password field.";
+"В запросе нет значения для выделения" = "No value to select in the query";
 "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_hosts are disabled in the SSH configuration (UserKnownHostsFile none). Host key verification is not possible - enable known_hosts and retry.";
 "В названии столбца" = "In column header";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "There are unsaved changes in the editor: loading from disk will replace them.";
@@ -456,7 +457,7 @@
 "Предыдущее совпадение (⇧↩)" = "Previous match (⇧↩)";
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "When enabled, open tabs and their text are saved in tabs.json and restored on startup.";
 "При наведении на название столбца" = "When you hover over a column title";
-"При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "When opening a script, automatically highlight the text of the first parameter in WHERE.";
+"При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка»." = "When opening a script, automatically highlight the text of the first parameter in WHERE. The same function can be called up with a hotkey from the Edit menu.";
 "Принять и продолжить" = "Accept and continue";
 "Пробел" = "Space";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Check the connection with the entered parameters without saving them";
@@ -618,6 +619,7 @@
 "Українська" = "Ukrainian";
 "Уменьшить шрифт" = "Decrease font";
 "Умное выделение" = "Smart selection";
+"Умное выделение значения" = "Select smart value";
 "Уникальный ключ" = "Unique key";
 "Уникальный ключ не определён" = "Unique key not determined";
 "Уникальный ключ: %@(%@)" = "Unique key: %@(%@)";

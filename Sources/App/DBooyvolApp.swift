@@ -347,6 +347,8 @@ struct DBooyvolApp: App {
                 Divider()
                 Button("Найти") { model.findFocusedPane() }
                     .appShortcut(shortcuts.binding(for: .find))
+                Button("Умное выделение значения") { model.selectSmartValue() }
+                    .appShortcut(shortcuts.binding(for: .smartSelect))
             }
 
             CommandMenu("Запрос") {

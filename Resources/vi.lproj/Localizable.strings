@@ -63,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "URL JDBC chứa mật khẩu";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "URL chứa mật khẩu - nó sẽ kết thúc bằng Profiles.json ở dạng văn bản rõ ràng. Xóa nó khỏi URL và sử dụng trường Mật khẩu.";
+"В запросе нет значения для выделения" = "Không có giá trị để chọn trong truy vấn";
 "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_hosts bị vô hiệu hóa trong cấu hình SSH (không có UserKnownHostsFile). Không thể xác minh khóa máy chủ - hãy bật known_hosts và thử lại.";
 "В названии столбца" = "Trong tiêu đề cột";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "Có những thay đổi chưa được lưu trong trình chỉnh sửa: việc tải từ đĩa sẽ thay thế chúng.";
@@ -456,7 +457,7 @@
 "Предыдущее совпадение (⇧↩)" = "Trận đấu trước (⇧↩)";
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Khi được bật, các tab đang mở và văn bản của chúng sẽ được lưu trong tabs.json và được khôi phục khi khởi động.";
 "При наведении на название столбца" = "Khi bạn di chuột qua tiêu đề cột";
-"При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Khi mở tập lệnh, hãy tự động đánh dấu văn bản của tham số đầu tiên trong WHERE.";
+"При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка»." = "Khi mở tập lệnh, hãy tự động đánh dấu văn bản của tham số đầu tiên trong WHERE. Chức năng tương tự có thể được gọi bằng phím nóng từ menu Chỉnh sửa.";
 "Принять и продолжить" = "Chấp nhận và tiếp tục";
 "Пробел" = "Dấu cách";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Kiểm tra kết nối với các tham số đã nhập mà không lưu chúng";
@@ -618,6 +619,7 @@
 "Українська" = "Tiếng Ukraina";
 "Уменьшить шрифт" = "Giảm phông chữ";
 "Умное выделение" = "Lựa chọn thông minh";
+"Умное выделение значения" = "Chọn giá trị thông minh";
 "Уникальный ключ" = "Chìa khóa duy nhất";
 "Уникальный ключ не определён" = "Khóa duy nhất chưa được xác định";
 "Уникальный ключ: %@(%@)" = "Khóa duy nhất: %@(%@)";

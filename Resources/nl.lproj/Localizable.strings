@@ -63,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "De JDBC-URL bevat een wachtwoord";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "De URL bevat het wachtwoord. Deze komt in leesbare tekst in profielen.json terecht. Verwijder het uit de URL en gebruik het veld Wachtwoord.";
+"В запросе нет значения для выделения" = "Er is geen waarde om te selecteren in de query";
 "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_hosts zijn uitgeschakeld in de SSH-configuratie (UserKnownHostsFile geen). Verificatie van de hostsleutel is niet mogelijk. Schakel bekende_hosts in en probeer het opnieuw.";
 "В названии столбца" = "In kolomkop";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "Er zijn niet-opgeslagen wijzigingen in de editor: laden vanaf schijf zal deze vervangen.";
@@ -456,7 +457,7 @@
 "Предыдущее совпадение (⇧↩)" = "Vorige wedstrijd (⇧↩)";
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Indien ingeschakeld, worden geopende tabbladen en hun tekst opgeslagen in tabs.json en hersteld bij het opstarten.";
 "При наведении на название столбца" = "Wanneer u de muisaanwijzer op een kolomtitel plaatst";
-"При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Wanneer u een script opent, markeert u automatisch de tekst van de eerste parameter in WHERE.";
+"При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка»." = "Wanneer u een script opent, markeert u automatisch de tekst van de eerste parameter in WHERE. Dezelfde functie kan worden opgeroepen met een sneltoets vanuit het menu Bewerken.";
 "Принять и продолжить" = "Accepteer en ga door";
 "Пробел" = "Spatie";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Controleer de verbinding met de ingevoerde parameters zonder deze op te slaan";
@@ -618,6 +619,7 @@
 "Українська" = "Oekraïens";
 "Уменьшить шрифт" = "Lettertype verkleinen";
 "Умное выделение" = "Slimme selectie";
+"Умное выделение значения" = "Selecteer slimme waarde";
 "Уникальный ключ" = "Unieke sleutel";
 "Уникальный ключ не определён" = "Unieke sleutel niet bepaald";
 "Уникальный ключ: %@(%@)" = "Unieke sleutel: %@(%@)";

@@ -153,7 +153,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
     case newScript, newConnection, openFile, save, saveAs, revealTab
     case clearEditor, closeTab, closeOtherTabs, closeAllTabs
     // Правка
-    case find, toggleComment, toggleMarkedComment
+    case find, toggleComment, toggleMarkedComment, smartSelect
     // Запрос
     case runOrStop, runSelection, runAll, runUnderCursor, cancelQuery
     case loadMore, exportCSV, exportXML, exportXLSX
@@ -186,6 +186,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         case .find: return "Найти"
         case .toggleComment: return "Комментировать / раскомментировать"
         case .toggleMarkedComment: return "Комментировать по специальному ключу"
+        case .smartSelect: return "Умное выделение значения"
         case .runOrStop: return "Выполнить / остановить"
         case .runSelection: return "Выполнить выделение / всё"
         case .runAll: return "Выполнить всё"
@@ -240,6 +241,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         case .find: return ShortcutBinding(key: "f", modifiers: .command)
         case .toggleComment: return ShortcutBinding(key: "/", modifiers: .command)
         case .toggleMarkedComment: return ShortcutBinding(key: "/", modifiers: [.command, .shift])
+        case .smartSelect: return ShortcutBinding(key: "a", modifiers: [.command, .shift])
         case .runOrStop: return ShortcutBinding(key: "r", modifiers: .command)
         case .runSelection: return ShortcutBinding(key: "\r", modifiers: .command)
         case .runAll: return ShortcutBinding(key: "\r", modifiers: [.command, .option])

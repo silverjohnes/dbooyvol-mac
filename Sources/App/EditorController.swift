@@ -246,7 +246,11 @@ enum SQLText {
                 var j = i + 1
                 while j < n, isWord(ns.character(at: j)) { j += 1 }
                 let word = ns.substring(with: NSRange(location: start, length: j - start)).uppercased()
-                if depth == 0, clauseEndKeywords.contains(word) { return nil }
+                // A column may be named like a clause keyword (`model = 'x'`).
+                // Only treat the word as a clause boundary when it is not
+                // followed by a comparison operator or a qualifier dot.
+                if depth == 0, clauseEndKeywords.contains(word),
+                   !isIdentifierUse(ns, from: j) { return nil }
                 if word == "LIKE" || word == "ILIKE" {
                     isLike = true
                 } else if operatorResetsMaskKeywords.contains(word) {
@@ -271,6 +275,18 @@ enum SQLText {
         "IN", "BETWEEN", "IS", "AND", "OR", "NOT",
         "SIMILAR", "REGEXP", "RLIKE"
     ]
+
+    /// True when the word ending at `index` is used as a column or table name:
+    /// it is followed by `.` or by a comparison operator.
+    private static func isIdentifierUse(_ ns: NSString, from index: Int) -> Bool {
+        var i = index
+        while i < ns.length {
+            let c = ns.character(at: i)
+            if c == 32 || c == 9 || c == 10 || c == 13 { i += 1; continue }
+            return c == 46 || c == 61 || c == 60 || c == 62 || c == 33 || c == 126
+        }
+        return false
+    }
 
     /// Cuts leading and trailing LIKE wildcards (`%`, `_`) from a quoted value.
     private static func trimmingMask(_ ns: NSString, _ range: NSRange) -> NSRange {

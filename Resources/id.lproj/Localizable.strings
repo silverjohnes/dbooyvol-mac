@@ -63,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "URL JDBC berisi kata sandi";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "URL berisi kata sandi - URL tersebut akan berakhir di profiles.json dalam teks yang jelas. Hapus dari URL dan gunakan bidang Kata Sandi.";
+"В запросе нет значения для выделения" = "Tidak ada nilai untuk dipilih dalam kueri";
 "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_hosts dinonaktifkan dalam konfigurasi SSH (UserKnownHostsFile tidak ada). Verifikasi kunci host tidak dapat dilakukan - aktifkan unknown_hosts dan coba lagi.";
 "В названии столбца" = "Di tajuk kolom";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "Ada perubahan yang belum disimpan di editor: memuat dari disk akan menggantikannya.";
@@ -456,7 +457,7 @@
 "Предыдущее совпадение (⇧↩)" = "Pertandingan sebelumnya (⇧↩)";
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Saat diaktifkan, tab yang terbuka dan teksnya disimpan di tabs.json dan dipulihkan saat startup.";
 "При наведении на название столбца" = "Saat Anda mengarahkan kursor ke judul kolom";
-"При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Saat membuka skrip, secara otomatis menyorot teks parameter pertama di WHERE.";
+"При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка»." = "Saat membuka skrip, secara otomatis menyorot teks parameter pertama di WHERE. Fungsi yang sama dapat dipanggil dengan hotkey dari menu Edit.";
 "Принять и продолжить" = "Terima dan lanjutkan";
 "Пробел" = "Spasi";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Periksa koneksi dengan parameter yang dimasukkan tanpa menyimpannya";
@@ -618,6 +619,7 @@
 "Українська" = "Ukraina";
 "Уменьшить шрифт" = "Kurangi font";
 "Умное выделение" = "Pilihan cerdas";
+"Умное выделение значения" = "Pilih nilai cerdas";
 "Уникальный ключ" = "Kunci unik";
 "Уникальный ключ не определён" = "Kunci unik tidak ditentukan";
 "Уникальный ключ: %@(%@)" = "Kunci unik: %@(%@)";

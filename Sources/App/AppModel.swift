@@ -2104,6 +2104,25 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// Cmd+Shift+A: select the value of the first quoted filter parameter on
+    /// demand. Unlike the automatic mode this ignores the "smart selection"
+    /// setting, because the user asked for it explicitly.
+    @discardableResult
+    func selectSmartValue() -> Bool {
+        guard let tv = editor.textView else { return false }
+        guard let range = SQLText.firstQuotedFilterValue(in: tv.string),
+              range.length > 0 else {
+            status = L10n.tr("В запросе нет значения для выделения")
+            return false
+        }
+        focusedPane = .editor
+        tv.window?.makeFirstResponder(tv)
+        tv.setSelectedRange(range)
+        tv.scrollRangeToVisible(range)
+        editor.hasSelection = true
+        return true
+    }
+
     // MARK: - editor actions
 
     func refreshTree() {

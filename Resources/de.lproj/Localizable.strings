@@ -63,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "Die JDBC-URL enthält ein Passwort";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "Die URL enthält das Passwort – es landet im Klartext in der Datei „profiles.json“. Entfernen Sie es aus der URL und verwenden Sie das Feld „Passwort“.";
+"В запросе нет значения для выделения" = "In der Abfrage kann kein Wert ausgewählt werden";
 "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Known_hosts sind in der SSH-Konfiguration deaktiviert (UserKnownHostsFile keine). Die Überprüfung des Hostschlüssels ist nicht möglich. Aktivieren Sie „known_hosts“ und versuchen Sie es erneut.";
 "В названии столбца" = "Im Spaltenkopf";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "Es gibt nicht gespeicherte Änderungen im Editor: Durch das Laden von der Festplatte werden diese ersetzt.";
@@ -456,7 +457,7 @@
 "Предыдущее совпадение (⇧↩)" = "Vorheriges Spiel (⇧↩)";
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Wenn diese Option aktiviert ist, werden geöffnete Tabs und ihr Text in tabs.json gespeichert und beim Start wiederhergestellt.";
 "При наведении на название столбца" = "Wenn Sie mit der Maus über einen Spaltentitel fahren";
-"При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Markieren Sie beim Öffnen eines Skripts automatisch den Text des ersten Parameters in WHERE.";
+"При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка»." = "Markieren Sie beim Öffnen eines Skripts automatisch den Text des ersten Parameters in WHERE. Die gleiche Funktion kann mit einem Hotkey aus dem Bearbeiten-Menü aufgerufen werden.";
 "Принять и продолжить" = "Akzeptieren und fortfahren";
 "Пробел" = "Leertaste";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Überprüfen Sie die Verbindung mit den eingegebenen Parametern, ohne diese zu speichern";
@@ -618,6 +619,7 @@
 "Українська" = "Ukrainisch";
 "Уменьшить шрифт" = "Schriftart verringern";
 "Умное выделение" = "Intelligente Auswahl";
+"Умное выделение значения" = "Wählen Sie intelligenten Wert";
 "Уникальный ключ" = "Einzigartiger Schlüssel";
 "Уникальный ключ не определён" = "Eindeutiger Schlüssel nicht bestimmt";
 "Уникальный ключ: %@(%@)" = "Eindeutiger Schlüssel: %@(%@)";

@@ -56,6 +56,8 @@ EN_OVERRIDES = {
     "Найти запрос (⌘E)": "Find query (⌘E)",
     "Найти запрос…": "Find query…",
     "Найти": "Find",
+    "Умное выделение значения": "Select smart value",
+    "В запросе нет значения для выделения": "No value to select in the query",
     "Найти в результате (⌘F при фокусе в таблице)": "Find in result (⌘F when the table has focus)",
     "Найти в результате": "Search in result",
     "Строк за одну загрузку:": "Rows per fetch:",

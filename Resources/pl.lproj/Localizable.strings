@@ -63,6 +63,7 @@
 "Буэнос-Айрес" = "Buenos Aires";
 "В JDBC URL указан пароль" = "Adres URL JDBC zawiera hasło";
 "В URL указан пароль — он попадёт в profiles.json открытым текстом. Уберите его из URL и используйте поле «Пароль»." = "Adres URL zawiera hasło - zakończy się w pliku profiles.json w postaci zwykłego tekstu. Usuń go z adresu URL i użyj pola Hasło.";
+"В запросе нет значения для выделения" = "Brak wartości do wybrania w zapytaniu";
 "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите." = "Znane_hosty są wyłączone w konfiguracji SSH (brak UserKnownHostsFile). Weryfikacja klucza hosta nie jest możliwa — włącz znane_hosty i spróbuj ponownie.";
 "В названии столбца" = "W nagłówku kolumny";
 "В редакторе есть несохранённые изменения: загрузка с диска их заменит." = "W edytorze znajdują się niezapisane zmiany: załadowanie z dysku zastąpi je.";
@@ -456,7 +457,7 @@
 "Предыдущее совпадение (⇧↩)" = "Poprzedni mecz (⇧↩)";
 "При включении открытые вкладки и их текст сохраняются в tabs.json и восстанавливаются при запуске." = "Po włączeniu otwarte karty i ich tekst są zapisywane w pliku tabs.json i przywracane podczas uruchamiania.";
 "При наведении на название столбца" = "Po najechaniu kursorem na tytuł kolumny";
-"При открытии скрипта автоматически выделять текст первого параметра в WHERE." = "Otwierając skrypt, automatycznie podświetl tekst pierwszego parametru w WHERE.";
+"При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка»." = "Otwierając skrypt, automatycznie podświetl tekst pierwszego parametru w WHERE. Tę samą funkcję można wywołać za pomocą klawisza skrótu z menu Edycja.";
 "Принять и продолжить" = "Zaakceptuj i kontynuuj";
 "Пробел" = "Spacja";
 "Проверить подключение с введёнными параметрами, не сохраняя их" = "Sprawdź połączenie z wprowadzonymi parametrami bez ich zapisywania";
@@ -618,6 +619,7 @@
 "Українська" = "Ukraiński";
 "Уменьшить шрифт" = "Zmniejsz czcionkę";
 "Умное выделение" = "Inteligentny wybór";
+"Умное выделение значения" = "Wybierz inteligentną wartość";
 "Уникальный ключ" = "Unikalny klucz";
 "Уникальный ключ не определён" = "Unikalny klucz nie został określony";
 "Уникальный ключ: %@(%@)" = "Unikalny klucz: %@(%@)";

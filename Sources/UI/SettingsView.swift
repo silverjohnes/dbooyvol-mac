@@ -104,7 +104,7 @@ struct SettingsView: View {
 
                 Toggle("Умное выделение", isOn: $smartSelection)
                     .appToolTip(L10n.tr("Автоматически выделять первый параметр в WHERE при открытии скрипта"))
-                Text("При открытии скрипта автоматически выделять текст первого параметра в WHERE.")
+                Text("При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».")
                     .font(.caption)
                     .foregroundColor(.secondary)
                 Toggle("Только при поиске", isOn: $smartSelectionOnlyInSearch)
