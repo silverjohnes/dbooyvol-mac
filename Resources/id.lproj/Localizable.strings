@@ -602,9 +602,7 @@
 "Только при поиске" = "Hanya saat mencari";
 "Только чтение" = "Hanya baca";
 "Только чтение включено — изменения данных запрещены" = "Hanya baca diaktifkan - tidak ada perubahan data yang diperbolehkan";
-"Только чтение включено — нажмите, чтобы разрешить изменения" = "Hanya baca diaktifkan - klik untuk mengizinkan perubahan";
 "Только чтение выключено — изменение данных разрешено" = "Hanya baca dinonaktifkan - modifikasi data diperbolehkan";
-"Только чтение выключено — нажмите, чтобы запретить изменения" = "Hanya baca dinonaktifkan - klik untuk menonaktifkan perubahan";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "Tabel %@ tidak mempunyai kunci utama - perubahan tidak dapat disimpan";
 "Убрать окно из набора" = "Hapus jendela dari set";
 "Увеличить шрифт" = "Tingkatkan font";
@@ -642,6 +640,7 @@
 "Часть ключа: %@" = "Bagian dari kunci: %@";
 "Четверти" = "Perempat";
 "Чикаго" = "Chicago";
+"Чтение и запись" = "Membaca dan menulis";
 "Ширина запоминается по имени запроса; новые столбцы подстраиваются под данные. Ширину, заданную вручную, программа не меняет." = "Lebar diingat per nama kueri; kolom baru sesuai dengan datanya. Lebar yang diatur dengan tangan tidak pernah diubah.";
 "Ширина подстраивается под данные до %@ pt, более длинные значения обрезаются. Ориентир: 280 pt ≈ 38–40 символов при 12 pt." = "Lebarnya disesuaikan agar sesuai dengan data hingga %@ pt, nilai yang lebih panjang akan terpotong. Pedoman: 280 pt ≈ 38–40 karakter pada 12 pt.";
 "Ширина столбцов сохраняется вручную" = "Lebar kolom disimpan secara manual";

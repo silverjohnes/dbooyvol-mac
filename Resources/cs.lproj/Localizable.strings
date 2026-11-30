@@ -602,9 +602,7 @@
 "Только при поиске" = "Pouze při hledání";
 "Только чтение" = "Pouze pro čtení";
 "Только чтение включено — изменения данных запрещены" = "Pouze pro čtení povoleno – nejsou povoleny žádné změny dat";
-"Только чтение включено — нажмите, чтобы разрешить изменения" = "Pouze pro čtení povoleno – kliknutím povolíte změny";
 "Только чтение выключено — изменение данных разрешено" = "Pouze pro čtení zakázáno - úprava dat povolena";
-"Только чтение выключено — нажмите, чтобы запретить изменения" = "Pouze čtení zakázáno – kliknutím zakážete změny";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "Tabulka %@ nemá primární klíč – změny nelze uložit";
 "Убрать окно из набора" = "Odstraňte okno ze sady";
 "Увеличить шрифт" = "Zvětšit písmo";
@@ -642,6 +640,7 @@
 "Часть ключа: %@" = "Část klíče: %@";
 "Четверти" = "Čtvrtletí";
 "Чикаго" = "Chicago";
+"Чтение и запись" = "Čtěte a pište";
 "Ширина запоминается по имени запроса; новые столбцы подстраиваются под данные. Ширину, заданную вручную, программа не меняет." = "Šířka je zapamatována podle názvu dotazu; nové sloupce odpovídají jejich datům. Šířky nastavené ručně se nikdy nemění.";
 "Ширина подстраивается под данные до %@ pt, более длинные значения обрезаются. Ориентир: 280 pt ≈ 38–40 символов при 12 pt." = "Šířka je upravena tak, aby odpovídala datům až do %@ pt, delší hodnoty jsou zkráceny. Směrnice: 280 bodů ≈ 38–40 znaků při 12 bodech.";
 "Ширина столбцов сохраняется вручную" = "Šířky sloupců se ukládají ručně";

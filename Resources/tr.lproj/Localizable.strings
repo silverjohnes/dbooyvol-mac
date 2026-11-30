@@ -602,9 +602,7 @@
 "Только при поиске" = "Yalnızca arama yaparken";
 "Только чтение" = "Salt okunur";
 "Только чтение включено — изменения данных запрещены" = "Salt okuma etkin - veri değişikliğine izin verilmez";
-"Только чтение включено — нажмите, чтобы разрешить изменения" = "Salt okuma etkin - değişikliklere izin vermek için tıklayın";
 "Только чтение выключено — изменение данных разрешено" = "Salt okuma devre dışı - veri değişikliğine izin verildi";
-"Только чтение выключено — нажмите, чтобы запретить изменения" = "Salt okuma devre dışı bırakıldı - değişiklikleri devre dışı bırakmak için tıklayın";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "%@ tablosunun birincil anahtarı yok - değişiklikler kaydedilemez";
 "Убрать окно из набора" = "Pencereyi kümeden kaldır";
 "Увеличить шрифт" = "Yazı tipini artır";
@@ -642,6 +640,7 @@
 "Часть ключа: %@" = "Anahtarın parçası: %@";
 "Четверти" = "Çeyrekler";
 "Чикаго" = "Chicago";
+"Чтение и запись" = "Okuyun ve yazın";
 "Ширина запоминается по имени запроса; новые столбцы подстраиваются под данные. Ширину, заданную вручную, программа не меняет." = "Genişlik sorgu adına göre hatırlanır; yeni sütunlar verilerine uyuyor. Elle ayarlanan genişlikler asla değişmez.";
 "Ширина подстраивается под данные до %@ pt, более длинные значения обрезаются. Ориентир: 280 pt ≈ 38–40 символов при 12 pt." = "Genişlik, %@ pt'ye kadar verilere sığacak şekilde ayarlanır, daha uzun değerler kesilir. Kılavuz: 280 pt ≈ 12 pt'de 38-40 karakter.";
 "Ширина столбцов сохраняется вручную" = "Sütun genişlikleri manuel olarak kaydedilir";

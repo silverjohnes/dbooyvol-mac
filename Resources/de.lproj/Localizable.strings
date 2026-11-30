@@ -602,9 +602,7 @@
 "Только при поиске" = "Nur beim Suchen";
 "Только чтение" = "Nur lesen";
 "Только чтение включено — изменения данных запрещены" = "Nur Lesen aktiviert – keine Datenänderungen zulässig";
-"Только чтение включено — нажмите, чтобы разрешить изменения" = "Schreibgeschützt aktiviert – klicken Sie, um Änderungen zuzulassen";
 "Только чтение выключено — изменение данных разрешено" = "Schreibgeschützt deaktiviert – Datenänderung zulässig";
-"Только чтение выключено — нажмите, чтобы запретить изменения" = "Schreibgeschützt deaktiviert – Klicken Sie, um die Änderungen zu deaktivieren";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "Tabelle %@ hat keinen Primärschlüssel – Änderungen können nicht gespeichert werden";
 "Убрать окно из набора" = "Fenster aus Set entfernen";
 "Увеличить шрифт" = "Schriftart vergrößern";
@@ -642,6 +640,7 @@
 "Часть ключа: %@" = "Teil des Schlüssels: %@";
 "Четверти" = "Viertel";
 "Чикаго" = "Chicago";
+"Чтение и запись" = "Lesen und schreiben";
 "Ширина запоминается по имени запроса; новые столбцы подстраиваются под данные. Ширину, заданную вручную, программа не меняет." = "Die Breite wird pro Abfragename gespeichert. Neue Spalten passen zu ihren Daten. Von Hand eingestellte Breiten werden nie geändert.";
 "Ширина подстраивается под данные до %@ pt, более длинные значения обрезаются. Ориентир: 280 pt ≈ 38–40 символов при 12 pt." = "Die Breite wird an Daten bis zu %@ pt angepasst, längere Werte werden abgeschnitten. Richtwert: 280 pt ≈ 38–40 Zeichen bei 12 pt.";
 "Ширина столбцов сохраняется вручную" = "Spaltenbreiten werden manuell gespeichert";

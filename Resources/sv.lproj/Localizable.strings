@@ -602,9 +602,7 @@
 "Только при поиске" = "Endast vid sökning";
 "Только чтение" = "Endast läs";
 "Только чтение включено — изменения данных запрещены" = "Skrivskyddat aktiverat - inga dataändringar tillåtna";
-"Только чтение включено — нажмите, чтобы разрешить изменения" = "Skrivskyddat aktiverat – klicka för att tillåta ändringar";
 "Только чтение выключено — изменение данных разрешено" = "Skrivskyddad inaktiverad - dataändring tillåten";
-"Только чтение выключено — нажмите, чтобы запретить изменения" = "Skrivskyddad inaktiverad - klicka för att inaktivera ändringar";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "Tabell %@ har ingen primärnyckel - ändringar kan inte sparas";
 "Убрать окно из набора" = "Ta bort fönstret från setet";
 "Увеличить шрифт" = "Öka teckensnittet";
@@ -642,6 +640,7 @@
 "Часть ключа: %@" = "Del av nyckel: %@";
 "Четверти" = "Kvarter";
 "Чикаго" = "Chicago";
+"Чтение и запись" = "Läs och skriv";
 "Ширина запоминается по имени запроса; новые столбцы подстраиваются под данные. Ширину, заданную вручную, программа не меняет." = "Bredden kommer ihåg per frågenamn; nya kolumner passar deras data. Bredd som ställs in för hand ändras aldrig.";
 "Ширина подстраивается под данные до %@ pt, более длинные значения обрезаются. Ориентир: 280 pt ≈ 38–40 символов при 12 pt." = "Bredden justeras för att passa data upp till %@ pt, längre värden trunkeras. Riktlinje: 280 pt ≈ 38–40 tecken vid 12 pt.";
 "Ширина столбцов сохраняется вручную" = "Kolumnbredder sparas manuellt";

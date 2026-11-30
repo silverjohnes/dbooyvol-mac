@@ -602,9 +602,7 @@
 "Только при поиске" = "Only when searching";
 "Только чтение" = "Read only";
 "Только чтение включено — изменения данных запрещены" = "Read only enabled - no data changes allowed";
-"Только чтение включено — нажмите, чтобы разрешить изменения" = "Read only enabled - click to allow changes";
 "Только чтение выключено — изменение данных разрешено" = "Read only disabled - data modification allowed";
-"Только чтение выключено — нажмите, чтобы запретить изменения" = "Read only disabled - click to disable changes";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "Table %@ does not have a primary key - changes cannot be saved";
 "Убрать окно из набора" = "Remove window from set";
 "Увеличить шрифт" = "Increase font";
@@ -642,6 +640,7 @@
 "Часть ключа: %@" = "Part of key: %@";
 "Четверти" = "Quarters";
 "Чикаго" = "Chicago";
+"Чтение и запись" = "Read and write";
 "Ширина запоминается по имени запроса; новые столбцы подстраиваются под данные. Ширину, заданную вручную, программа не меняет." = "Width is remembered per query name; new columns fit their data. Widths set by hand are never changed.";
 "Ширина подстраивается под данные до %@ pt, более длинные значения обрезаются. Ориентир: 280 pt ≈ 38–40 символов при 12 pt." = "The width is adjusted to fit data up to %@ pt, longer values are truncated. Guideline: 280 pt ≈ 38–40 characters at 12 pt.";
 "Ширина столбцов сохраняется вручную" = "Column widths are saved manually";

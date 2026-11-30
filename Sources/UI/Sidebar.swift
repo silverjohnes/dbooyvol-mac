@@ -329,6 +329,7 @@ struct SidebarView: NSViewRepresentable {
             stack.orientation = .horizontal
             stack.spacing = 6
             stack.alignment = .centerY
+            var readOnlyButton: ProfileButton?
 
             if let detail = item.node.detail, item.node.kind == "column" {
                 let d = NSTextField(labelWithString: detail)
@@ -352,32 +353,38 @@ struct SidebarView: NSViewRepresentable {
                 readOnly.imageScaling = .scaleProportionallyDown
                 readOnly.bezelStyle = .inline
                 readOnly.image = NSImage(
-                    systemSymbolName: profile.readOnly ? "lock.fill" : "lock.open",
+                    systemSymbolName: profile.readOnly ? "lock" : "lock.open",
                     accessibilityDescription: nil
                 )
                 readOnly.contentTintColor = profile.readOnly
-                    ? .secondaryLabelColor : .tertiaryLabelColor
+                    ? .secondaryLabelColor : .systemRed
                 let readOnlyTip = profile.readOnly
-                    ? L10n.tr("Только чтение включено — нажмите, чтобы разрешить изменения")
-                    : L10n.tr("Только чтение выключено — нажмите, чтобы запретить изменения")
+                    ? L10n.tr("Только чтение")
+                    : L10n.tr("Чтение и запись")
                 readOnly.appTooltipText = readOnlyTip
                 readOnly.setAccessibilityLabel(readOnlyTip)
                 readOnly.target = self
                 readOnly.action = #selector(toggleReadOnly(_:))
                 readOnly.translatesAutoresizingMaskIntoConstraints = false
+                cell.addSubview(readOnly)
                 NSLayoutConstraint.activate([
+                    readOnly.trailingAnchor.constraint(equalTo: cell.trailingAnchor, constant: -4),
+                    readOnly.centerYAnchor.constraint(equalTo: cell.centerYAnchor),
                     readOnly.widthAnchor.constraint(equalToConstant: 18),
                     readOnly.heightAnchor.constraint(equalToConstant: 16)
                 ])
-                stack.addArrangedSubview(readOnly)
+                readOnlyButton = readOnly
             }
 
             cell.addSubview(stack)
+            let stackTrailing = readOnlyButton.map {
+                stack.trailingAnchor.constraint(lessThanOrEqualTo: $0.leadingAnchor, constant: -6)
+            } ?? stack.trailingAnchor.constraint(lessThanOrEqualTo: cell.trailingAnchor, constant: -4)
             NSLayoutConstraint.activate([
                 icon.widthAnchor.constraint(equalToConstant: 14),
                 icon.heightAnchor.constraint(equalToConstant: 14),
                 stack.leadingAnchor.constraint(equalTo: cell.leadingAnchor, constant: 2),
-                stack.trailingAnchor.constraint(lessThanOrEqualTo: cell.trailingAnchor, constant: -4),
+                stackTrailing,
                 stack.centerYAnchor.constraint(equalTo: cell.centerYAnchor)
             ])
             return cell

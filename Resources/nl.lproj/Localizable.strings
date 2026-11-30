@@ -602,9 +602,7 @@
 "Только при поиске" = "Alleen bij zoeken";
 "Только чтение" = "Alleen lezen";
 "Только чтение включено — изменения данных запрещены" = "Alleen lezen ingeschakeld - geen gegevenswijzigingen toegestaan";
-"Только чтение включено — нажмите, чтобы разрешить изменения" = "Alleen-lezen ingeschakeld - klik om wijzigingen toe te staan";
 "Только чтение выключено — изменение данных разрешено" = "Alleen lezen uitgeschakeld - wijziging van gegevens toegestaan";
-"Только чтение выключено — нажмите, чтобы запретить изменения" = "Alleen lezen uitgeschakeld - klik om de wijzigingen uit te schakelen";
 "У таблицы %@ нет первичного ключа — изменения нельзя сохранить" = "Tabel %@ heeft geen primaire sleutel - wijzigingen kunnen niet worden opgeslagen";
 "Убрать окно из набора" = "Raam uit set verwijderen";
 "Увеличить шрифт" = "Lettertype vergroten";
@@ -642,6 +640,7 @@
 "Часть ключа: %@" = "Onderdeel van sleutel: %@";
 "Четверти" = "Kwartalen";
 "Чикаго" = "Chicago";
+"Чтение и запись" = "Lezen en schrijven";
 "Ширина запоминается по имени запроса; новые столбцы подстраиваются под данные. Ширину, заданную вручную, программа не меняет." = "De breedte wordt per querynaam onthouden; nieuwe kolommen passen bij hun gegevens. Met de hand ingestelde breedtes worden nooit gewijzigd.";
 "Ширина подстраивается под данные до %@ pt, более длинные значения обрезаются. Ориентир: 280 pt ≈ 38–40 символов при 12 pt." = "De breedte wordt aangepast zodat gegevens tot %@ pt passen, langere waarden worden afgekapt. Richtlijn: 280 pt ≈ 38–40 tekens bij 12 pt.";
 "Ширина столбцов сохраняется вручную" = "Kolombreedtes worden handmatig opgeslagen";

@@ -786,7 +786,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts are disabled in the SSH configuration (UserKnownHostsFile none). Host key verification is not possible - enable known_hosts and retry.",
   "В запросе нет значения для выделения": "There is no value to highlight in the request",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "When opening a script, automatically highlight the text of the first parameter in WHERE. The same function can be called up with a hotkey from the Edit menu.",
-  "Умное выделение значения": "Smart value highlighting"
+  "Умное выделение значения": "Smart value highlighting",
+  "Чтение и запись": "Read and Write"
  },
  "es": {
   "Вернуть стандартную максимальную ширину столбца": "Devuelve el ancho máximo de columna predeterminado",
@@ -1575,7 +1576,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Los hosts_conocidos están deshabilitados en la configuración SSH (UserKnownHostsFile ninguno). No es posible verificar la clave del host: habilite los hosts_conocidos y vuelva a intentarlo.",
   "В запросе нет значения для выделения": "No hay ningún valor a destacar en la solicitud.",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Al abrir un script, resalte automáticamente el texto del primer parámetro en DONDE. La misma función se puede activar con una tecla de acceso rápido desde el menú Editar.",
-  "Умное выделение значения": "Resaltado de valores inteligente"
+  "Умное выделение значения": "Resaltado de valores inteligente",
+  "Чтение и запись": "leer y escribir"
  },
  "pt": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) páginas (entry.durationMs) ms",
@@ -2364,7 +2366,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts estão desabilitados na configuração SSH (UserKnownHostsFile nenhum). A verificação da chave do host não é possível - habiliteknown_hosts e tente novamente.",
   "В запросе нет значения для выделения": "Não há valor a destacar na solicitação",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Ao abrir um script, destaque automaticamente o texto do primeiro parâmetro em WHERE. A mesma função pode ser acessada com uma tecla de atalho no menu Editar.",
-  "Умное выделение значения": "Destaque de valor inteligente"
+  "Умное выделение значения": "Destaque de valor inteligente",
+  "Чтение и запись": "Ler e escrever"
  },
  "fr": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) pages (entry.durationMs) ms",
@@ -3153,7 +3156,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Les hôtes_connus sont désactivés dans la configuration SSH (UserKnownHostsFile none). La vérification de la clé d'hôte n'est pas possible - activez known_hosts et réessayez.",
   "В запросе нет значения для выделения": "Il n'y a aucune valeur à mettre en avant dans la demande",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Lors de l'ouverture d'un script, met automatiquement en surbrillance le texte du premier paramètre dans WHERE. La même fonction peut être appelée avec un raccourci clavier depuis le menu Edition.",
-  "Умное выделение значения": "Mise en valeur intelligente des valeurs"
+  "Умное выделение значения": "Mise en valeur intelligente des valeurs",
+  "Чтение и запись": "Lire et écrire"
  },
  "de": {
   "Вернуть стандартную максимальную ширину столбца": "Gibt die standardmäßige maximale Spaltenbreite zurück",
@@ -3942,7 +3946,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts sind in der SSH-Konfiguration deaktiviert (UserKnownHostsFile keine). Die Überprüfung des Hostschlüssels ist nicht möglich. Aktivieren Sie „known_hosts“ und versuchen Sie es erneut.",
   "В запросе нет значения для выделения": "In der Anfrage ist kein Wert hervorzuheben",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Markieren Sie beim Öffnen eines Skripts automatisch den Text des ersten Parameters in WHERE. Die gleiche Funktion kann mit einem Hotkey aus dem Bearbeiten-Menü aufgerufen werden.",
-  "Умное выделение значения": "Intelligente Hervorhebung von Werten"
+  "Умное выделение значения": "Intelligente Hervorhebung von Werten",
+  "Чтение и запись": "Lesen und schreiben"
  },
  "it": {
   "Выполнить всё": "Completa tutto",
@@ -4731,7 +4736,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Gli host_conosciuti sono disabilitati nella configurazione SSH (UserKnownHostsFile nessuno). La verifica della chiave host non è possibile: abilitaknown_hosts e riprova.",
   "В запросе нет значения для выделения": "Non c'è nessun valore da evidenziare nella richiesta",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "All'apertura di uno script, evidenzia automaticamente il testo del primo parametro in WHERE. La stessa funzione può essere richiamata con un tasto di scelta rapida dal menu Modifica.",
-  "Умное выделение значения": "Evidenziazione intelligente del valore"
+  "Умное выделение значения": "Evidenziazione intelligente del valore",
+  "Чтение и запись": "Leggi e scrivi"
  },
  "nl": {
   "Вернуть стандартную максимальную ширину столбца": "Retourneert de standaard maximale kolombreedte",
@@ -5520,7 +5526,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts zijn uitgeschakeld in de SSH-configuratie (UserKnownHostsFile geen). Verificatie van de hostsleutel is niet mogelijk. Schakel bekende_hosts in en probeer het opnieuw.",
   "В запросе нет значения для выделения": "Er is geen waarde om te benadrukken in het verzoek",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Wanneer u een script opent, markeert u automatisch de tekst van de eerste parameter in WHERE. Dezelfde functie kan worden opgeroepen met een sneltoets vanuit het menu Bewerken.",
-  "Умное выделение значения": "Slimme waardeaccentuering"
+  "Умное выделение значения": "Slimme waardeaccentuering",
+  "Чтение и запись": "Lezen en schrijven"
  },
  "pl": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) strony (entry.durationMs) ms",
@@ -6309,7 +6316,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Znane_hosty są wyłączone w konfiguracji SSH (brak UserKnownHostsFile). Weryfikacja klucza hosta nie jest możliwa — włącz znane_hosty i spróbuj ponownie.",
   "В запросе нет значения для выделения": "W żądaniu nie ma żadnej wartości do podkreślenia",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Otwierając skrypt, automatycznie podświetl tekst pierwszego parametru w WHERE. Tę samą funkcję można wywołać za pomocą klawisza skrótu z menu Edycja.",
-  "Умное выделение значения": "Inteligentne podkreślanie wartości"
+  "Умное выделение значения": "Inteligentne podkreślanie wartości",
+  "Чтение и запись": "Czytaj i pisz"
  },
  "tr": {
   "Выполнить всё": "Her şeyi tamamla",
@@ -7098,7 +7106,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_host'lar SSH yapılandırmasında devre dışı bırakıldı (UserKnownHostsFile yok). Ana makine anahtarı doğrulaması mümkün değil; bilinen_ana bilgisayarları etkinleştirin ve yeniden deneyin.",
   "В запросе нет значения для выделения": "İstekte vurgulanacak bir değer yok",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Bir komut dosyasını açarken, WHERE'deki ilk parametrenin metnini otomatik olarak vurgulayın. Aynı işlev Düzen menüsünden bir kısayol tuşuyla da çağrılabilir.",
-  "Умное выделение значения": "Akıllı değer vurgulama"
+  "Умное выделение значения": "Akıllı değer vurgulama",
+  "Чтение и запись": "Okuma ve Yazma"
  },
  "ar": {
   "Заключать значения в кавычки": "أرفق القيم بين علامات الاقتباس",
@@ -7887,7 +7896,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "تم تعطيل Known_hosts في تكوين SSH (لا يوجد UserKnownHostsFile). التحقق من مفتاح المضيف غير ممكن - قم بتمكينknown_hosts ثم أعد المحاولة.",
   "В запросе нет значения для выделения": "لا توجد قيمة لتسليط الضوء عليها في الطلب",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "عند فتح برنامج نصي، قم تلقائيًا بتمييز نص المعلمة الأولى في WHERE. يمكن استدعاء نفس الوظيفة باستخدام مفتاح التشغيل السريع من قائمة \"تحرير\".",
-  "Умное выделение значения": "تسليط الضوء على القيمة الذكية"
+  "Умное выделение значения": "تسليط الضوء على القيمة الذكية",
+  "Чтение и запись": "القراءة والكتابة"
  },
  "hi": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) पेज (entry.durationMs) एमएस",
@@ -8676,7 +8686,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts SSH कॉन्फ़िगरेशन में अक्षम हैं (UserKnownHostsFile कोई नहीं)। होस्ट कुंजी सत्यापन संभव नहीं है - Known_hosts सक्षम करें और पुनः प्रयास करें।",
   "В запросе нет значения для выделения": "अनुरोध में हाइलाइट करने का कोई मूल्य नहीं है",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "स्क्रिप्ट खोलते समय, WHERE में पहले पैरामीटर के टेक्स्ट को स्वचालित रूप से हाइलाइट करें। उसी फ़ंक्शन को संपादन मेनू से हॉटकी के साथ कॉल किया जा सकता है।",
-  "Умное выделение значения": "स्मार्ट वैल्यू हाइलाइटिंग"
+  "Умное выделение значения": "स्मार्ट वैल्यू हाइलाइटिंग",
+  "Чтение и запись": "पढ़ें और लिखें"
  },
  "zh-Hans": {
   "Вернуть стандартную максимальную ширину столбца": "返回默认最大列宽",
@@ -9465,7 +9476,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts 在 SSH 配置中被禁用（UserKnownHostsFile none）。无法进行主机密钥验证 - 启用known_hosts 并重试。",
   "В запросе нет значения для выделения": "请求中没有需要突出显示的值",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "打开脚本时，自动突出显示 WHERE 中第一个参数的文本。可以使用编辑菜单中的热键调用相同的功能。",
-  "Умное выделение значения": "智能价值突出"
+  "Умное выделение значения": "智能价值突出",
+  "Чтение и запись": "读写"
  },
  "zh-Hant": {
   "Вернуть стандартную максимальную ширину столбца": "傳回預設最大列寬",
@@ -10254,7 +10266,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts 在 SSH 配置中被停用（UserKnownHostsFile none）。無法進行主機金鑰驗證 - 啟用known_hosts 並重試。",
   "В запросе нет значения для выделения": "請求中沒有需要突出顯示的值",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "開啟腳本時，自動反白 WHERE 中第一個參數的文字。可以使用編輯選單中的熱鍵來呼叫相同的功能。",
-  "Умное выделение значения": "智能價值突出"
+  "Умное выделение значения": "智能價值突出",
+  "Чтение и запись": "讀寫"
  },
  "ja": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) ページ (entry.durationMs) ミリ秒",
@@ -11043,7 +11056,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts は SSH 構成で無効になっています (UserKnownHostsFile none)。ホスト キーの検証はできません。known_hosts を有効にして再試行してください。",
   "В запросе нет значения для выделения": "リクエストには強調表示する値がありません",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "スクリプトを開くと、WHERE の最初のパラメータのテキストが自動的に強調表示されます。同じ機能は、[編集] メニューからホットキーで呼び出すことができます。",
-  "Умное выделение значения": "スマートバリューの強調表示"
+  "Умное выделение значения": "スマートバリューの強調表示",
+  "Чтение и запись": "読み取りと書き込み"
  },
  "ko": {
   "Вернуть стандартную максимальную ширину столбца": "기본 최대 열 너비 반환",
@@ -11832,7 +11846,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts는 SSH 구성에서 비활성화됩니다(UserKnownHostsFile 없음). 호스트 키 확인이 불가능합니다. Known_hosts를 활성화하고 다시 시도하세요.",
   "В запросе нет значения для выделения": "요청에 강조표시할 값이 없습니다.",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "스크립트를 열 때 WHERE의 첫 번째 매개변수 텍스트를 자동으로 강조 표시합니다. 편집 메뉴의 단축키를 사용하여 동일한 기능을 호출할 수 있습니다.",
-  "Умное выделение значения": "스마트한 가치 강조"
+  "Умное выделение значения": "스마트한 가치 강조",
+  "Чтение и запись": "읽기 및 쓰기"
  },
  "id": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) halaman (entry.durationMs) ms",
@@ -12621,7 +12636,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts dinonaktifkan dalam konfigurasi SSH (UserKnownHostsFile tidak ada). Verifikasi kunci host tidak dapat dilakukan - aktifkan unknown_hosts dan coba lagi.",
   "В запросе нет значения для выделения": "Tidak ada nilai yang perlu disoroti dalam permintaan",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Saat membuka skrip, secara otomatis menyorot teks parameter pertama di WHERE. Fungsi yang sama dapat dipanggil dengan hotkey dari menu Edit.",
-  "Умное выделение значения": "Sorotan nilai cerdas"
+  "Умное выделение значения": "Sorotan nilai cerdas",
+  "Чтение и запись": "Membaca dan Menulis"
  },
  "vi": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) trang (entry.durationMs) mili giây",
@@ -13410,7 +13426,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts bị vô hiệu hóa trong cấu hình SSH (không có UserKnownHostsFile). Không thể xác minh khóa máy chủ - hãy bật known_hosts và thử lại.",
   "В запросе нет значения для выделения": "Không có giá trị nào cần nêu bật trong yêu cầu",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Khi mở tập lệnh, hãy tự động đánh dấu văn bản của tham số đầu tiên trong WHERE. Chức năng tương tự có thể được gọi bằng phím nóng từ menu Chỉnh sửa.",
-  "Умное выделение значения": "Làm nổi bật giá trị thông minh"
+  "Умное выделение значения": "Làm nổi bật giá trị thông minh",
+  "Чтение и запись": "Đọc và viết"
  },
  "th": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) หน้า (entry.durationMs) มิลลิวินาที",
@@ -14199,7 +14216,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts ถูกปิดใช้งานในการกำหนดค่า SSH (ไม่มี UserKnownHostsFile) ไม่สามารถยืนยันคีย์โฮสต์ได้ - เปิดใช้งานknown_hostsแล้วลองอีกครั้ง",
   "В запросе нет значения для выделения": "ไม่มีค่าที่จะเน้นในคำขอ",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "เมื่อเปิดสคริปต์ ให้ไฮไลต์ข้อความของพารามิเตอร์แรกใน WHERE โดยอัตโนมัติ สามารถเรียกใช้ฟังก์ชันเดียวกันนี้ได้โดยใช้ปุ่มลัดจากเมนูแก้ไข",
-  "Умное выделение значения": "การเน้นคุณค่าอันชาญฉลาด"
+  "Умное выделение значения": "การเน้นคุณค่าอันชาญฉลาด",
+  "Чтение и запись": "อ่านและเขียน"
  },
  "sv": {
   "Заключать значения в кавычки": "Bifoga värden inom citattecken",
@@ -14988,7 +15006,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts är inaktiverade i SSH-konfigurationen (UserKnownHostsFile ingen). Värdnyckelverifiering är inte möjlig - aktivera known_hosts och försök igen.",
   "В запросе нет значения для выделения": "Det finns inget värde att markera i begäran",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "När du öppnar ett skript markerar du automatiskt texten för den första parametern i WHERE. Samma funktion kan tas fram med en snabbtangent från menyn Redigera.",
-  "Умное выделение значения": "Smart värdeframhävning"
+  "Умное выделение значения": "Smart värdeframhävning",
+  "Чтение и запись": "Läs och skriv"
  },
  "cs": {
   "Заключать значения в кавычки": "Uzavřete hodnoty do uvozovek",
@@ -15777,7 +15796,8 @@
   "В конфигурации SSH отключён known_hosts (UserKnownHostsFile none). Проверка ключа хоста невозможна — включите known_hosts и повторите.": "Known_hosts jsou v konfiguraci SSH zakázány (UserKnownHostsFile žádný). Ověření klíče hostitele není možné – povolte známé_hostitele a zkuste to znovu.",
   "В запросе нет значения для выделения": "V požadavku není žádná hodnota ke zdůraznění",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Při otevírání skriptu automaticky zvýrazněte text prvního parametru v WHERE. Stejnou funkci lze vyvolat klávesovou zkratkou z nabídky Úpravy.",
-  "Умное выделение значения": "Chytré zvýraznění hodnoty"
+  "Умное выделение значения": "Chytré zvýraznění hodnoty",
+  "Чтение и запись": "Číst a psát"
  },
  "_en": {
   "en": {
@@ -16060,7 +16080,9 @@
    "Результат (Tab)": "Result (Tab)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Result (Tab): show the row vertically or return to the table",
    "Умное выделение значения": "Select smart value",
-   "В запросе нет значения для выделения": "No value to select in the query"
+   "В запросе нет значения для выделения": "No value to select in the query",
+   "Только чтение": "Read only",
+   "Чтение и запись": "Read and write"
   },
   "es": {
    "Новый запрос": "Nueva consulta",
@@ -16342,7 +16364,9 @@
    "Результат (Tab)": "Resultado (pestaña)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Resultado (Tab): muestra la fila verticalmente o regresa a la tabla",
    "Умное выделение значения": "Seleccionar valor inteligente",
-   "В запросе нет значения для выделения": "No hay valor para seleccionar en la consulta"
+   "В запросе нет значения для выделения": "No hay valor para seleccionar en la consulta",
+   "Только чтение": "Sólo lectura",
+   "Чтение и запись": "leer y escribir"
   },
   "pt": {
    "Новый запрос": "Nova consulta",
@@ -16624,7 +16648,9 @@
    "Результат (Tab)": "Resultado (guia)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Resultado (Tab): mostra a linha verticalmente ou retorna à tabela",
    "Умное выделение значения": "Selecione o valor inteligente",
-   "В запросе нет значения для выделения": "Nenhum valor para selecionar na consulta"
+   "В запросе нет значения для выделения": "Nenhum valor para selecionar na consulta",
+   "Только чтение": "Somente leitura",
+   "Чтение и запись": "Ler e escrever"
   },
   "fr": {
    "Новый запрос": "Nouvelle requête",
@@ -16906,7 +16932,9 @@
    "Результат (Tab)": "Résultat (onglet)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Résultat (Tab) : afficher la ligne verticalement ou revenir au tableau",
    "Умное выделение значения": "Sélectionnez une valeur intelligente",
-   "В запросе нет значения для выделения": "Aucune valeur à sélectionner dans la requête"
+   "В запросе нет значения для выделения": "Aucune valeur à sélectionner dans la requête",
+   "Только чтение": "Lecture seule",
+   "Чтение и запись": "Lire et écrire"
   },
   "de": {
    "Новый запрос": "Neue Abfrage",
@@ -17188,7 +17216,9 @@
    "Результат (Tab)": "Ergebnis (Tab)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Ergebnis (Tab): Zeile vertikal anzeigen oder zur Tabelle zurückkehren",
    "Умное выделение значения": "Wählen Sie intelligenten Wert",
-   "В запросе нет значения для выделения": "In der Abfrage kann kein Wert ausgewählt werden"
+   "В запросе нет значения для выделения": "In der Abfrage kann kein Wert ausgewählt werden",
+   "Только чтение": "Nur lesen",
+   "Чтение и запись": "Lesen und schreiben"
   },
   "it": {
    "Новый запрос": "Nuova interrogazione",
@@ -17470,7 +17500,9 @@
    "Результат (Tab)": "Risultato (scheda)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Risultato (Tab): mostra la riga verticalmente o torna alla tabella",
    "Умное выделение значения": "Seleziona un valore intelligente",
-   "В запросе нет значения для выделения": "Nessun valore da selezionare nella query"
+   "В запросе нет значения для выделения": "Nessun valore da selezionare nella query",
+   "Только чтение": "Sola lettura",
+   "Чтение и запись": "Leggi e scrivi"
   },
   "nl": {
    "Новый запрос": "Nieuwe zoekopdracht",
@@ -17752,7 +17784,9 @@
    "Результат (Tab)": "Resultaat (tabblad)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Resultaat (Tab): toon de rij verticaal of keer terug naar de tabel",
    "Умное выделение значения": "Selecteer slimme waarde",
-   "В запросе нет значения для выделения": "Er is geen waarde om te selecteren in de query"
+   "В запросе нет значения для выделения": "Er is geen waarde om te selecteren in de query",
+   "Только чтение": "Alleen lezen",
+   "Чтение и запись": "Lezen en schrijven"
   },
   "pl": {
    "Новый запрос": "Nowe zapytanie",
@@ -18034,7 +18068,9 @@
    "Результат (Tab)": "Wynik (zakładka)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Wynik (Tab): pokaż wiersz w pionie lub wróć do tabeli",
    "Умное выделение значения": "Wybierz inteligentną wartość",
-   "В запросе нет значения для выделения": "Brak wartości do wybrania w zapytaniu"
+   "В запросе нет значения для выделения": "Brak wartości do wybrania w zapytaniu",
+   "Только чтение": "Tylko do odczytu",
+   "Чтение и запись": "Czytaj i pisz"
   },
   "tr": {
    "Подключение": "Bağlantı",
@@ -18316,7 +18352,9 @@
    "Результат (Tab)": "Sonuç (Sekme)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Sonuç (Sekme): satırı dikey olarak göster veya tabloya dön",
    "Умное выделение значения": "Akıllı değer seçin",
-   "В запросе нет значения для выделения": "Sorguda seçilecek değer yok"
+   "В запросе нет значения для выделения": "Sorguda seçilecek değer yok",
+   "Только чтение": "Salt okunur",
+   "Чтение и запись": "Okuyun ve yazın"
   },
   "ar": {
    "Новый запрос": "استعلام جديد",
@@ -18598,7 +18636,9 @@
    "Результат (Tab)": "النتيجة (علامة التبويب)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "النتيجة (علامة التبويب): إظهار الصف عموديًا أو العودة إلى الجدول",
    "Умное выделение значения": "حدد القيمة الذكية",
-   "В запросе нет значения для выделения": "لا توجد قيمة لتحديدها في الاستعلام"
+   "В запросе нет значения для выделения": "لا توجد قيمة لتحديدها في الاستعلام",
+   "Только чтение": "اقرأ فقط",
+   "Чтение и запись": "القراءة والكتابة"
   },
   "hi": {
    "Новый запрос": "नई क्वेरी",
@@ -18880,7 +18920,9 @@
    "Результат (Tab)": "परिणाम (टैब)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "परिणाम (टैब): पंक्ति को लंबवत दिखाएं या तालिका पर वापस लौटें",
    "Умное выделение значения": "स्मार्ट मान चुनें",
-   "В запросе нет значения для выделения": "क्वेरी में चयन करने के लिए कोई मूल्य नहीं"
+   "В запросе нет значения для выделения": "क्वेरी में चयन करने के लिए कोई मूल्य नहीं",
+   "Только чтение": "केवल पढ़ें",
+   "Чтение и запись": "पढ़ो और लिखो"
   },
   "zh-Hans": {
    "Подключение": "连接方式",
@@ -19162,7 +19204,9 @@
    "Результат (Tab)": "结果（选项卡）",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "结果（Tab）：垂直显示该行或返回表格",
    "Умное выделение значения": "选择智能值",
-   "В запросе нет значения для выделения": "查询中没有可供选择的值"
+   "В запросе нет значения для выделения": "查询中没有可供选择的值",
+   "Только чтение": "只读",
+   "Чтение и запись": "读写"
   },
   "zh-Hant": {
    "Новый запрос": "新查詢",
@@ -19444,7 +19488,9 @@
    "Результат (Tab)": "結果（選項卡）",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "結果（Tab）：垂直顯示該行或返回表格",
    "Умное выделение значения": "選擇智能值",
-   "В запросе нет значения для выделения": "查詢中沒有可供選擇的值"
+   "В запросе нет значения для выделения": "查詢中沒有可供選擇的值",
+   "Только чтение": "只讀",
+   "Чтение и запись": "讀寫"
   },
   "ja": {
    "Подключение": "接続",
@@ -19726,7 +19772,9 @@
    "Результат (Tab)": "結果（タブ）",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "結果 (タブ): 行を垂直方向に表示するか、テーブルに戻ります。",
    "Умное выделение значения": "スマートバリューを選択",
-   "В запросе нет значения для выделения": "クエリで選択する値がありません"
+   "В запросе нет значения для выделения": "クエリで選択する値がありません",
+   "Только чтение": "読み取り専用",
+   "Чтение и запись": "読み書き"
   },
   "ko": {
    "Подключение": "연결",
@@ -20008,7 +20056,9 @@
    "Результат (Tab)": "결과(탭)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "결과(탭): 행을 세로로 표시하거나 테이블로 돌아갑니다.",
    "Умное выделение значения": "스마트 가치 선택",
-   "В запросе нет значения для выделения": "쿼리에서 선택할 값이 없습니다."
+   "В запросе нет значения для выделения": "쿼리에서 선택할 값이 없습니다.",
+   "Только чтение": "읽기 전용",
+   "Чтение и запись": "읽고 쓰기"
   },
   "id": {
    "Подключение": "Koneksi",
@@ -20290,7 +20340,9 @@
    "Результат (Tab)": "Hasil (Tab)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Hasil (Tab): menampilkan baris secara vertikal atau kembali ke tabel",
    "Умное выделение значения": "Pilih nilai cerdas",
-   "В запросе нет значения для выделения": "Tidak ada nilai untuk dipilih dalam kueri"
+   "В запросе нет значения для выделения": "Tidak ada nilai untuk dipilih dalam kueri",
+   "Только чтение": "Hanya baca",
+   "Чтение и запись": "Membaca dan menulis"
   },
   "vi": {
    "Новый запрос": "Truy vấn mới",
@@ -20572,7 +20624,9 @@
    "Результат (Tab)": "Kết quả (Tab)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Kết quả (Tab): hiển thị hàng theo chiều dọc hoặc quay về bảng",
    "Умное выделение значения": "Chọn giá trị thông minh",
-   "В запросе нет значения для выделения": "Không có giá trị để chọn trong truy vấn"
+   "В запросе нет значения для выделения": "Không có giá trị để chọn trong truy vấn",
+   "Только чтение": "Chỉ đọc",
+   "Чтение и запись": "Đọc và viết"
   },
   "th": {
    "Новый запрос": "แบบสอบถามใหม่",
@@ -20854,7 +20908,9 @@
    "Результат (Tab)": "ผลลัพธ์ (แท็บ)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "ผลลัพธ์ (แท็บ): แสดงแถวในแนวตั้งหรือกลับไปที่ตาราง",
    "Умное выделение значения": "เลือกค่าอัจฉริยะ",
-   "В запросе нет значения для выделения": "ไม่มีค่าให้เลือกในแบบสอบถาม"
+   "В запросе нет значения для выделения": "ไม่มีค่าให้เลือกในแบบสอบถาม",
+   "Только чтение": "อ่านอย่างเดียว",
+   "Чтение и запись": "อ่านและเขียน"
   },
   "sv": {
    "Новый запрос": "Ny fråga",
@@ -21136,7 +21192,9 @@
    "Результат (Tab)": "Resultat (flik)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Resultat (flik): visa raden vertikalt eller gå tillbaka till tabellen",
    "Умное выделение значения": "Välj smart värde",
-   "В запросе нет значения для выделения": "Inget värde att välja i frågan"
+   "В запросе нет значения для выделения": "Inget värde att välja i frågan",
+   "Только чтение": "Endast läs",
+   "Чтение и запись": "Läs och skriv"
   },
   "cs": {
    "Новый запрос": "Nový dotaz",
@@ -21418,7 +21476,9 @@
    "Результат (Tab)": "Výsledek (karta)",
    "Результат (Tab): показать строку вертикально или вернуть таблицу": "Výsledek (Tab): zobrazit řádek svisle nebo se vrátit do tabulky",
    "Умное выделение значения": "Vyberte chytrou hodnotu",
-   "В запросе нет значения для выделения": "Žádná hodnota k výběru v dotazu"
+   "В запросе нет значения для выделения": "Žádná hodnota k výběru v dotazu",
+   "Только чтение": "Pouze pro čtení",
+   "Чтение и запись": "Čtěte a pište"
   }
  }
 }
