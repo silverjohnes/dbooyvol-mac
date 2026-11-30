@@ -566,7 +566,8 @@ final class EditorController: ObservableObject {
         String(line.prefix { $0 == " " || $0 == "\t" })
     }
 
-    /// Cmd+Shift+/: comments or uncomments every line that ends with `marker`.
+    /// Cmd+Shift+/: toggles every line that ends with `marker` independently:
+    /// an uncommented marked line gets `--`, an already commented one loses it.
     /// The caret position is irrelevant: the marker itself selects the lines.
     func toggleMarkedComment(marker: String) {
         guard let tv = textView, let storage = tv.textStorage else { return }
@@ -592,10 +593,11 @@ final class EditorController: ObservableObject {
         }
         guard !marked.isEmpty else { return }
 
-        let allCommented = marked.allSatisfy { Self.isLineCommented(lines[$0]) }
         var updated = lines
         for index in marked {
-            updated[index] = allCommented
+            // Per line, not as one block: a mixed selection must comment the
+            // plain lines and uncomment the already commented ones at once.
+            updated[index] = Self.isLineCommented(lines[index])
                 ? Self.uncomment(lines[index])
                 : Self.comment(lines[index])
         }
