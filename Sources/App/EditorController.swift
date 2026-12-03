@@ -458,12 +458,14 @@ final class EditorController: ObservableObject {
         var lines = block.components(separatedBy: "\n")
         if hasTrailingNewline { lines.removeLast() }
 
-        let meaningful = lines.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        let meaningful = lines.filter {
+            !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
         guard !meaningful.isEmpty else { return }
         let allCommented = meaningful.allSatisfy(Self.isLineCommented)
 
         let updated = lines.map { line -> String in
-            guard !line.trimmingCharacters(in: .whitespaces).isEmpty else { return line }
+            guard !line.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return line }
             return allCommented ? Self.uncomment(line) : Self.comment(line)
         }
 
@@ -545,10 +547,12 @@ final class EditorController: ObservableObject {
         // A line made of nothing but the marker is ambiguous: its leading `--`
         // is the marker itself, not a comment prefix.
         let marked = lines.indices.filter { index in
-            let trimmed = lines[index].trimmingCharacters(in: .whitespaces)
+            // Files opened from disk may use CRLF; `\r` is not part of
+            // `.whitespaces`, so it would hide the marker at the line end.
+            let trimmed = lines[index].trimmingCharacters(in: .whitespacesAndNewlines)
             guard trimmed.hasSuffix(marker) else { return false }
             let body = trimmed.dropLast(marker.count)
-            return !body.trimmingCharacters(in: .whitespaces).isEmpty
+            return !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
         guard !marked.isEmpty else { return }
 
