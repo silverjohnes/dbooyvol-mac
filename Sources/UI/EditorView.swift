@@ -244,6 +244,62 @@ final class SQLTextView: NSTextView {
     /// inserting a duplicate.
     private static let bracketPairs: [String: String] = ["(": ")", "[": "]", "{": "}"]
     private static let closingBrackets: Set<String> = [")", "]", "}"]
+    /// Quotes completed the same way as brackets. A quote typed inside an open
+    /// literal is left alone, so an existing string is never doubled.
+    private static let quoteCharacters: Set<String> = ["'", "\"", "`"]
+
+    private static func isWordCharacter(_ character: unichar) -> Bool {
+        guard let scalar = UnicodeScalar(character) else { return false }
+        return scalar == "_" || CharacterSet.alphanumerics.contains(scalar)
+    }
+
+    /// True when the caret is inside a literal/identifier opened with `quote`.
+    /// Comments are skipped and doubled quotes inside a literal are escapes, so
+    /// an apostrophe in `-- don't` does not count as an open string.
+    private func isInsideQuote(_ quote: unichar, in text: NSString, before caret: Int) -> Bool {
+        var open: unichar = 0
+        var index = 0
+        while index < caret {
+            let character = text.character(at: index)
+            if open != 0 {
+                if character == open {
+                    if index + 1 < caret, text.character(at: index + 1) == open {
+                        index += 2
+                        continue
+                    }
+                    open = 0
+                }
+                index += 1
+                continue
+            }
+            if character == 45, index + 1 < caret, text.character(at: index + 1) == 45 {
+                index += 2
+                while index < caret,
+                      text.character(at: index) != 10,
+                      text.character(at: index) != 13 {
+                    index += 1
+                }
+                continue
+            }
+            if character == 47, index + 1 < caret, text.character(at: index + 1) == 42 {
+                index += 2
+                while index + 1 < caret {
+                    if text.character(at: index) == 42,
+                       text.character(at: index + 1) == 47 {
+                        index += 2
+                        break
+                    }
+                    index += 1
+                }
+                continue
+            }
+            if character == 39 || character == 34 || character == 96 {
+                open = character
+            }
+            index += 1
+        }
+        return open == quote
+    }
 
     override func insertText(_ insertString: Any, replacementRange: NSRange) {
         let text = (insertString as? String)
@@ -272,11 +328,30 @@ final class SQLTextView: NSTextView {
             return
         }
 
-        if let closer = Self.bracketPairs[text], let closing = closer.utf16.first {
-            if next == closing {
-                setSelectedRange(NSRange(location: caret + 1, length: 0))
+        // A quote pair that is already there: step over the closing quote.
+        if Self.quoteCharacters.contains(text), next == typed {
+            setSelectedRange(NSRange(location: caret + 1, length: 0))
+            return
+        }
+
+        // Quotes are paired only when opening a new literal: not inside an
+        // existing one and not glued to the previous word (O'Brien, E'...').
+        if Self.quoteCharacters.contains(text) {
+            let previous = caret > 0 ? s.character(at: caret - 1) : 0
+            if isInsideQuote(typed, in: s, before: caret)
+                || Self.isWordCharacter(previous) {
+                super.insertText(insertString, replacementRange: replacementRange)
                 return
             }
+            super.insertText(text + text, replacementRange: range)
+            setSelectedRange(NSRange(location: caret + 1, length: 0))
+            return
+        }
+
+        // Opening brackets always insert a new pair, even when the matching
+        // closer is already right after the caret: typing `(` inside `()` must
+        // nest, not step over the existing `)`.
+        if let closer = Self.bracketPairs[text] {
             super.insertText(text + closer, replacementRange: range)
             setSelectedRange(NSRange(location: caret + 1, length: 0))
             return
