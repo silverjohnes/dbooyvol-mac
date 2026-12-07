@@ -1391,7 +1391,7 @@ final class AppModel: ObservableObject {
     var singleRowDisplayIndex: Int {
         let count = displayedRowCount
         guard count > 0 else { return 0 }
-        let selected = gridSelection?.rows.sorted().first ?? 0
+        let selected = gridSelection?.effectiveRows(total: count).first ?? 0
         return min(max(selected, 0), count - 1)
     }
 
@@ -1477,8 +1477,8 @@ final class AppModel: ObservableObject {
             return
         }
         guard let result else { return }
-        let row = gridSelection?.rows.sorted().first ?? 0
-        let col = gridSelection?.cols.sorted().first ?? 0
+        let row = gridSelection?.effectiveRows(total: displayedRowCount).first ?? 0
+        let col = gridSelection?.effectiveColumns(total: result.columns.count).first ?? 0
         guard row < displayedRowCount, col < result.columns.count else { return }
         showValuePanel(row: row, col: col)
     }
@@ -2593,9 +2593,19 @@ final class AppModel: ObservableObject {
                 colIdx = cols
             }
         }
+        let explicitCells: Set<GridSelection.Cell>? = {
+            guard let sel = gridSelection, sel.kind == .cells else { return nil }
+            return sel.cells
+        }()
         let dataRows = displayRows.map { dataRow(forDisplayRow: $0) }
-        let rows = dataRows.map { i in
-            colIdx.map { c in c < r.rows[i].count ? r.rows[i][c] : nil }
+        let rows = zip(displayRows, dataRows).map { displayRow, i in
+            colIdx.map { c -> String? in
+                if let explicitCells,
+                   !explicitCells.contains(GridSelection.Cell(row: displayRow, col: c)) {
+                    return nil
+                }
+                return c < r.rows[i].count ? r.rows[i][c] : nil
+            }
         }
         return GridClipboardPayload(columns: colIdx.map { r.columns[$0].name },
                                     rows: rows,
@@ -3166,9 +3176,17 @@ final class AppModel: ObservableObject {
         guard !displayRows.isEmpty, !colIdx.isEmpty else {
             return (r.columns, allDisplayRows.map { r.rows[dataRow(forDisplayRow: $0)] })
         }
+        let explicitCells: Set<GridSelection.Cell>? =
+            sel.kind == .cells ? sel.cells : nil
         let subset = displayRows.map { displayRow in
             let i = dataRow(forDisplayRow: displayRow)
-            return colIdx.map { c in c < r.rows[i].count ? r.rows[i][c] : nil }
+            return colIdx.map { c -> String? in
+                if let explicitCells,
+                   !explicitCells.contains(GridSelection.Cell(row: displayRow, col: c)) {
+                    return nil
+                }
+                return c < r.rows[i].count ? r.rows[i][c] : nil
+            }
         }
         return (colIdx.map { r.columns[$0] }, subset)
     }

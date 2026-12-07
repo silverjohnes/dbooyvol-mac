@@ -332,9 +332,16 @@ struct QueryResult {
     }
 }
 
-/// Selection in the result grid. A cell range is a rectangle, while row and
-/// column selections may be non-contiguous (Shift extends, Ctrl/Cmd toggles).
+/// Selection in the result grid. Shift extends a range, while Cmd toggles
+/// individual rows, columns or cells. A cell range is normally a rectangle;
+/// Cmd-clicking cells stores an explicit non-rectangular set in `cells`, while
+/// `rows`/`cols` remain the rectangle form used by ordinary drags.
 struct GridSelection: Equatable {
+    struct Cell: Hashable {
+        var row: Int
+        var col: Int
+    }
+
     enum Kind: Equatable {
         case cells
         case rows
@@ -344,22 +351,49 @@ struct GridSelection: Equatable {
     var kind: Kind = .cells
     var rows: Set<Int> = []
     var cols: Set<Int> = []
+    /// Explicit cell set for a non-rectangular cell selection. nil means the
+    /// selection is the rows × cols rectangle.
+    var cells: Set<Cell>? = nil
 
-    var rowCount: Int { rows.count }
-    var colCount: Int { cols.count }
+    var rowCount: Int {
+        if let cells { return Set(cells.map(\.row)).count }
+        return rows.count
+    }
+    var colCount: Int {
+        if let cells { return Set(cells.map(\.col)).count }
+        return cols.count
+    }
+
+    /// All selected cells. Rectangle selections are expanded on demand.
+    var cellSet: Set<Cell> {
+        if let cells { return cells }
+        guard kind == .cells else { return [] }
+        var result = Set<Cell>()
+        for row in rows {
+            for col in cols {
+                result.insert(Cell(row: row, col: col))
+            }
+        }
+        return result
+    }
 
     func contains(row: Int, col: Int) -> Bool {
         switch kind {
         case .rows: return rows.contains(row)
         case .columns: return cols.contains(col)
-        case .cells: return rows.contains(row) && cols.contains(col)
+        case .cells:
+            if let cells { return cells.contains(Cell(row: row, col: col)) }
+            return rows.contains(row) && cols.contains(col)
         }
     }
 
     /// Rows that take part in copy/export for the given result size.
     func effectiveRows(total: Int) -> [Int] {
         switch kind {
-        case .rows, .cells: return rows.sorted()
+        case .rows: return rows.sorted()
+        case .cells:
+            if let cells { return Set(cells.map(\.row)).sorted() }
+            return rows.sorted()
         case .columns: return total > 0 ? Array(0..<total) : []
         }
     }
@@ -367,7 +401,10 @@ struct GridSelection: Equatable {
     /// Columns that take part in copy/export for the given result size.
     func effectiveColumns(total: Int) -> [Int] {
         switch kind {
-        case .columns, .cells: return cols.sorted()
+        case .columns: return cols.sorted()
+        case .cells:
+            if let cells { return Set(cells.map(\.col)).sorted() }
+            return cols.sorted()
         case .rows: return total > 0 ? Array(0..<total) : []
         }
     }

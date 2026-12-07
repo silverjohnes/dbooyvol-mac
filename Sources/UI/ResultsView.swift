@@ -1072,6 +1072,15 @@ struct ResultsView: NSViewRepresentable {
         private var lastEditsRevision = 0
         private var anchor: (row: Int, col: Int)?
         private var head: (row: Int, col: Int)?
+        private enum CellDragMode {
+            case replace
+            case additive
+            case none
+        }
+        private var cellDragMode: CellDragMode = .none
+        /// Selection before a Cmd+Shift drag. The dragged rectangle is added to
+        /// this base on every mouse move instead of replacing the selection.
+        private var additiveBase: GridSelection?
 
         private struct GridMatch: Hashable {
             let row: Int
@@ -1675,22 +1684,86 @@ struct ResultsView: NSViewRepresentable {
             let position = table.column(at: p)
             guard row >= 0, let col = columnIndex(ofPosition: position) else { return }
 
+            let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            let command = flags.contains(.command)
+            let shift = flags.contains(.shift)
+
             if event.type == .leftMouseDown {
-                if event.modifierFlags.contains(.shift), anchor != nil {
-                    head = (row, col)
+                if command {
+                    if shift {
+                        let start = anchor ?? (row, col)
+                        anchor = start
+                        head = (row, col)
+                        additiveBase = model.gridSelection
+                        cellDragMode = .additive
+                        applyAdditiveSelection()
+                    } else {
+                        toggleCell(row: row, col: col)
+                        anchor = (row, col)
+                        head = (row, col)
+                        additiveBase = nil
+                        cellDragMode = .none
+                    }
                 } else {
-                    anchor = (row, col)
-                    head = (row, col)
-                }
-                applySelection()
-                if event.clickCount == 2 {
-                    beginEditing(row: row, col: col, position: position)
+                    if shift, anchor != nil {
+                        head = (row, col)
+                    } else {
+                        anchor = (row, col)
+                        head = (row, col)
+                    }
+                    additiveBase = nil
+                    cellDragMode = .replace
+                    applySelection()
+                    if event.clickCount == 2 {
+                        beginEditing(row: row, col: col, position: position)
+                    }
                 }
             } else if event.type == .leftMouseDragged {
                 guard anchor != nil else { return }
                 head = (row, col)
-                applySelection()
+                switch cellDragMode {
+                case .replace:
+                    applySelection()
+                case .additive:
+                    applyAdditiveSelection()
+                case .none:
+                    break
+                }
             }
+        }
+
+        /// Cmd-click: add the cell to the selection or remove it. A selection
+        /// of whole rows/columns cannot be combined with single cells, so the
+        /// first Cmd-click starts a fresh cell selection.
+        private func toggleCell(row: Int, col: Int) {
+            let current = model.gridSelection
+            var cells = current?.kind == .cells ? (current?.cellSet ?? []) : []
+            let cell = GridSelection.Cell(row: row, col: col)
+            if cells.contains(cell) {
+                cells.remove(cell)
+            } else {
+                cells.insert(cell)
+            }
+            model.gridSelection = cells.isEmpty
+                ? nil
+                : GridSelection(kind: .cells, cells: cells)
+            model.followValuePanel(row: row, col: col)
+        }
+
+        /// Cmd+Shift: add the rectangle from the anchor to the current cell to
+        /// the selection that existed when the drag started.
+        private func applyAdditiveSelection() {
+            guard let a = anchor, let h = head else { return }
+            var cells = additiveBase?.cellSet ?? []
+            for row in min(a.row, h.row)...max(a.row, h.row) {
+                for col in min(a.col, h.col)...max(a.col, h.col) {
+                    cells.insert(GridSelection.Cell(row: row, col: col))
+                }
+            }
+            model.gridSelection = cells.isEmpty
+                ? nil
+                : GridSelection(kind: .cells, cells: cells)
+            model.followValuePanel(row: h.row, col: h.col)
         }
 
         private func beginEditing(row: Int, col: Int, position: Int) {

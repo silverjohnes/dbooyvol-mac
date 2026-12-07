@@ -425,9 +425,17 @@ struct MainView: View {
 
             if model.bottomTab == .result, let r = model.result {
                 if let sel = model.gridSelection {
-                    let rows = sel.effectiveRows(total: r.rows.count).count
-                    let cols = sel.effectiveColumns(total: r.columns.count).count
-                    Text(L10n.fmt("· выделено %@×%@", String(rows), String(cols)))
+                    // A Cmd-click selection may be non-rectangular, so its
+                    // row × column size would be misleading; show the count.
+                    let text: String = {
+                        if let cells = sel.cells {
+                            return L10n.fmt("· выделено ячеек: %@", String(cells.count))
+                        }
+                        let rows = sel.effectiveRows(total: r.rows.count).count
+                        let cols = sel.effectiveColumns(total: r.columns.count).count
+                        return L10n.fmt("· выделено %@×%@", String(rows), String(cols))
+                    }()
+                    Text(text)
                         .font(.caption)
                         .foregroundColor(.secondary)
                         .fixedSize()

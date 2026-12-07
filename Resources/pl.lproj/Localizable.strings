@@ -37,6 +37,7 @@
 "tnsnames.ora есть" = "Znaleziono plik tnsnames.ora";
 "«ghbkf» находит «Прила» и наоборот" = "„ghbkf” znajduje „Prila” i odwrotnie";
 "· выделено %@×%@" = "· wybrane %@×%@";
+"· выделено ячеек: %@" = "· wybrane komórki: %@";
 "АНК" = "ANC";
 "АПИ" = "API";
 "Авто" = "Automat";

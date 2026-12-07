@@ -787,7 +787,8 @@
   "В запросе нет значения для выделения": "There is no value to highlight in the request",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "When opening a script, automatically highlight the text of the first parameter in WHERE. The same function can be called up with a hotkey from the Edit menu.",
   "Умное выделение значения": "Smart value highlighting",
-  "Чтение и запись": "Read and Write"
+  "Чтение и запись": "Read and Write",
+  "· выделено ячеек: %@": "· cells selected: %@"
  },
  "es": {
   "Вернуть стандартную максимальную ширину столбца": "Devuelve el ancho máximo de columna predeterminado",
@@ -1577,7 +1578,8 @@
   "В запросе нет значения для выделения": "No hay ningún valor a destacar en la solicitud.",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Al abrir un script, resalte automáticamente el texto del primer parámetro en DONDE. La misma función se puede activar con una tecla de acceso rápido desde el menú Editar.",
   "Умное выделение значения": "Resaltado de valores inteligente",
-  "Чтение и запись": "leer y escribir"
+  "Чтение и запись": "leer y escribir",
+  "· выделено ячеек: %@": "· celdas seleccionadas: %@"
  },
  "pt": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) páginas (entry.durationMs) ms",
@@ -2367,7 +2369,8 @@
   "В запросе нет значения для выделения": "Não há valor a destacar na solicitação",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Ao abrir um script, destaque automaticamente o texto do primeiro parâmetro em WHERE. A mesma função pode ser acessada com uma tecla de atalho no menu Editar.",
   "Умное выделение значения": "Destaque de valor inteligente",
-  "Чтение и запись": "Ler e escrever"
+  "Чтение и запись": "Ler e escrever",
+  "· выделено ячеек: %@": "· células selecionadas: %@"
  },
  "fr": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) pages (entry.durationMs) ms",
@@ -3157,7 +3160,8 @@
   "В запросе нет значения для выделения": "Il n'y a aucune valeur à mettre en avant dans la demande",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Lors de l'ouverture d'un script, met automatiquement en surbrillance le texte du premier paramètre dans WHERE. La même fonction peut être appelée avec un raccourci clavier depuis le menu Edition.",
   "Умное выделение значения": "Mise en valeur intelligente des valeurs",
-  "Чтение и запись": "Lire et écrire"
+  "Чтение и запись": "Lire et écrire",
+  "· выделено ячеек: %@": "· cellules sélectionnées : %@"
  },
  "de": {
   "Вернуть стандартную максимальную ширину столбца": "Gibt die standardmäßige maximale Spaltenbreite zurück",
@@ -3947,7 +3951,8 @@
   "В запросе нет значения для выделения": "In der Anfrage ist kein Wert hervorzuheben",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Markieren Sie beim Öffnen eines Skripts automatisch den Text des ersten Parameters in WHERE. Die gleiche Funktion kann mit einem Hotkey aus dem Bearbeiten-Menü aufgerufen werden.",
   "Умное выделение значения": "Intelligente Hervorhebung von Werten",
-  "Чтение и запись": "Lesen und schreiben"
+  "Чтение и запись": "Lesen und schreiben",
+  "· выделено ячеек: %@": "· Ausgewählte Zellen: %@"
  },
  "it": {
   "Выполнить всё": "Completa tutto",
@@ -4737,7 +4742,8 @@
   "В запросе нет значения для выделения": "Non c'è nessun valore da evidenziare nella richiesta",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "All'apertura di uno script, evidenzia automaticamente il testo del primo parametro in WHERE. La stessa funzione può essere richiamata con un tasto di scelta rapida dal menu Modifica.",
   "Умное выделение значения": "Evidenziazione intelligente del valore",
-  "Чтение и запись": "Leggi e scrivi"
+  "Чтение и запись": "Leggi e scrivi",
+  "· выделено ячеек: %@": "· celle selezionate: %@"
  },
  "nl": {
   "Вернуть стандартную максимальную ширину столбца": "Retourneert de standaard maximale kolombreedte",
@@ -5527,7 +5533,8 @@
   "В запросе нет значения для выделения": "Er is geen waarde om te benadrukken in het verzoek",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Wanneer u een script opent, markeert u automatisch de tekst van de eerste parameter in WHERE. Dezelfde functie kan worden opgeroepen met een sneltoets vanuit het menu Bewerken.",
   "Умное выделение значения": "Slimme waardeaccentuering",
-  "Чтение и запись": "Lezen en schrijven"
+  "Чтение и запись": "Lezen en schrijven",
+  "· выделено ячеек: %@": "· cellen geselecteerd: %@"
  },
  "pl": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) strony (entry.durationMs) ms",
@@ -6317,7 +6324,8 @@
   "В запросе нет значения для выделения": "W żądaniu nie ma żadnej wartości do podkreślenia",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Otwierając skrypt, automatycznie podświetl tekst pierwszego parametru w WHERE. Tę samą funkcję można wywołać za pomocą klawisza skrótu z menu Edycja.",
   "Умное выделение значения": "Inteligentne podkreślanie wartości",
-  "Чтение и запись": "Czytaj i pisz"
+  "Чтение и запись": "Czytaj i pisz",
+  "· выделено ячеек: %@": "· wybrane komórki: %@"
  },
  "tr": {
   "Выполнить всё": "Her şeyi tamamla",
@@ -7107,7 +7115,8 @@
   "В запросе нет значения для выделения": "İstekte vurgulanacak bir değer yok",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Bir komut dosyasını açarken, WHERE'deki ilk parametrenin metnini otomatik olarak vurgulayın. Aynı işlev Düzen menüsünden bir kısayol tuşuyla da çağrılabilir.",
   "Умное выделение значения": "Akıllı değer vurgulama",
-  "Чтение и запись": "Okuma ve Yazma"
+  "Чтение и запись": "Okuma ve Yazma",
+  "· выделено ячеек: %@": "· seçili hücreler: %@"
  },
  "ar": {
   "Заключать значения в кавычки": "أرفق القيم بين علامات الاقتباس",
@@ -7897,7 +7906,8 @@
   "В запросе нет значения для выделения": "لا توجد قيمة لتسليط الضوء عليها في الطلب",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "عند فتح برنامج نصي، قم تلقائيًا بتمييز نص المعلمة الأولى في WHERE. يمكن استدعاء نفس الوظيفة باستخدام مفتاح التشغيل السريع من قائمة \"تحرير\".",
   "Умное выделение значения": "تسليط الضوء على القيمة الذكية",
-  "Чтение и запись": "القراءة والكتابة"
+  "Чтение и запись": "القراءة والكتابة",
+  "· выделено ячеек: %@": "· الخلايا المحددة: %@"
  },
  "hi": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) पेज (entry.durationMs) एमएस",
@@ -8687,7 +8697,8 @@
   "В запросе нет значения для выделения": "अनुरोध में हाइलाइट करने का कोई मूल्य नहीं है",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "स्क्रिप्ट खोलते समय, WHERE में पहले पैरामीटर के टेक्स्ट को स्वचालित रूप से हाइलाइट करें। उसी फ़ंक्शन को संपादन मेनू से हॉटकी के साथ कॉल किया जा सकता है।",
   "Умное выделение значения": "स्मार्ट वैल्यू हाइलाइटिंग",
-  "Чтение и запись": "पढ़ें और लिखें"
+  "Чтение и запись": "पढ़ें और लिखें",
+  "· выделено ячеек: %@": "· चयनित सेल: %@"
  },
  "zh-Hans": {
   "Вернуть стандартную максимальную ширину столбца": "返回默认最大列宽",
@@ -9477,7 +9488,8 @@
   "В запросе нет значения для выделения": "请求中没有需要突出显示的值",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "打开脚本时，自动突出显示 WHERE 中第一个参数的文本。可以使用编辑菜单中的热键调用相同的功能。",
   "Умное выделение значения": "智能价值突出",
-  "Чтение и запись": "读写"
+  "Чтение и запись": "读写",
+  "· выделено ячеек: %@": "· 选定的单元格：%@"
  },
  "zh-Hant": {
   "Вернуть стандартную максимальную ширину столбца": "傳回預設最大列寬",
@@ -10267,7 +10279,8 @@
   "В запросе нет значения для выделения": "請求中沒有需要突出顯示的值",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "開啟腳本時，自動反白 WHERE 中第一個參數的文字。可以使用編輯選單中的熱鍵來呼叫相同的功能。",
   "Умное выделение значения": "智能價值突出",
-  "Чтение и запись": "讀寫"
+  "Чтение и запись": "讀寫",
+  "· выделено ячеек: %@": "· 選定的儲存格：%@"
  },
  "ja": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) ページ (entry.durationMs) ミリ秒",
@@ -11057,7 +11070,8 @@
   "В запросе нет значения для выделения": "リクエストには強調表示する値がありません",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "スクリプトを開くと、WHERE の最初のパラメータのテキストが自動的に強調表示されます。同じ機能は、[編集] メニューからホットキーで呼び出すことができます。",
   "Умное выделение значения": "スマートバリューの強調表示",
-  "Чтение и запись": "読み取りと書き込み"
+  "Чтение и запись": "読み取りと書き込み",
+  "· выделено ячеек: %@": "· 選択されたセル: %@"
  },
  "ko": {
   "Вернуть стандартную максимальную ширину столбца": "기본 최대 열 너비 반환",
@@ -11847,7 +11861,8 @@
   "В запросе нет значения для выделения": "요청에 강조표시할 값이 없습니다.",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "스크립트를 열 때 WHERE의 첫 번째 매개변수 텍스트를 자동으로 강조 표시합니다. 편집 메뉴의 단축키를 사용하여 동일한 기능을 호출할 수 있습니다.",
   "Умное выделение значения": "스마트한 가치 강조",
-  "Чтение и запись": "읽기 및 쓰기"
+  "Чтение и запись": "읽기 및 쓰기",
+  "· выделено ячеек: %@": "· 선택한 셀: %@"
  },
  "id": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) halaman (entry.durationMs) ms",
@@ -12637,7 +12652,8 @@
   "В запросе нет значения для выделения": "Tidak ada nilai yang perlu disoroti dalam permintaan",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Saat membuka skrip, secara otomatis menyorot teks parameter pertama di WHERE. Fungsi yang sama dapat dipanggil dengan hotkey dari menu Edit.",
   "Умное выделение значения": "Sorotan nilai cerdas",
-  "Чтение и запись": "Membaca dan Menulis"
+  "Чтение и запись": "Membaca dan Menulis",
+  "· выделено ячеек: %@": "· sel yang dipilih: %@"
  },
  "vi": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) trang (entry.durationMs) mili giây",
@@ -13427,7 +13443,8 @@
   "В запросе нет значения для выделения": "Không có giá trị nào cần nêu bật trong yêu cầu",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Khi mở tập lệnh, hãy tự động đánh dấu văn bản của tham số đầu tiên trong WHERE. Chức năng tương tự có thể được gọi bằng phím nóng từ menu Chỉnh sửa.",
   "Умное выделение значения": "Làm nổi bật giá trị thông minh",
-  "Чтение и запись": "Đọc và viết"
+  "Чтение и запись": "Đọc và viết",
+  "· выделено ячеек: %@": "· ô đã chọn: %@"
  },
  "th": {
   "(entry.rowCount) стр · (entry.durationMs) мс": "(entry.rowCount) หน้า (entry.durationMs) มิลลิวินาที",
@@ -14217,7 +14234,8 @@
   "В запросе нет значения для выделения": "ไม่มีค่าที่จะเน้นในคำขอ",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "เมื่อเปิดสคริปต์ ให้ไฮไลต์ข้อความของพารามิเตอร์แรกใน WHERE โดยอัตโนมัติ สามารถเรียกใช้ฟังก์ชันเดียวกันนี้ได้โดยใช้ปุ่มลัดจากเมนูแก้ไข",
   "Умное выделение значения": "การเน้นคุณค่าอันชาญฉลาด",
-  "Чтение и запись": "อ่านและเขียน"
+  "Чтение и запись": "อ่านและเขียน",
+  "· выделено ячеек: %@": "· เซลล์ที่เลือก: %@"
  },
  "sv": {
   "Заключать значения в кавычки": "Bifoga värden inom citattecken",
@@ -15007,7 +15025,8 @@
   "В запросе нет значения для выделения": "Det finns inget värde att markera i begäran",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "När du öppnar ett skript markerar du automatiskt texten för den första parametern i WHERE. Samma funktion kan tas fram med en snabbtangent från menyn Redigera.",
   "Умное выделение значения": "Smart värdeframhävning",
-  "Чтение и запись": "Läs och skriv"
+  "Чтение и запись": "Läs och skriv",
+  "· выделено ячеек: %@": "· valda celler: %@"
  },
  "cs": {
   "Заключать значения в кавычки": "Uzavřete hodnoty do uvozovek",
@@ -15797,7 +15816,8 @@
   "В запросе нет значения для выделения": "V požadavku není žádná hodnota ke zdůraznění",
   "При открытии скрипта автоматически выделять текст первого параметра в WHERE. Ту же функцию можно вызвать горячей клавишей из меню «Правка».": "Při otevírání skriptu automaticky zvýrazněte text prvního parametru v WHERE. Stejnou funkci lze vyvolat klávesovou zkratkou z nabídky Úpravy.",
   "Умное выделение значения": "Chytré zvýraznění hodnoty",
-  "Чтение и запись": "Číst a psát"
+  "Чтение и запись": "Číst a psát",
+  "· выделено ячеек: %@": "· vybrané buňky: %@"
  },
  "_en": {
   "en": {
