@@ -4,9 +4,10 @@ import Foundation
 ///
 /// Typing an opening bracket inserts the closing one and keeps the caret
 /// between them. Quotes behave the same way, except inside an existing literal.
-/// The closing character is only added at the start of a word: after a space
-/// or at the beginning of the text. When text is selected, typing a bracket or
-/// quote wraps the selection instead.
+/// The closing character is only added at the end of a word: when a space or
+/// nothing follows the caret. Before existing text the typed character is
+/// inserted alone. When text is selected, typing a bracket or quote wraps the
+/// selection instead.
 enum AutoPairing {
     enum Action: Equatable {
         /// Insert the typed text as is.
@@ -47,10 +48,11 @@ enum AutoPairing {
             return .stepOver
         }
 
-        // The closing character is added only at the start of a word: when
-        // the character before the caret is a space (or there is none).
-        let previous = caret > 0 ? text.character(at: caret - 1) : 0
-        if previous != 0, !isWhitespace(previous) {
+        // The closing character is added only at the end of a word: when the
+        // caret is followed by a space or by nothing. If text already follows
+        // the caret, the typed character goes before it: at the start of TEXT
+        // `(` gives `(TEXT`, not `()TEXT`.
+        if next != 0, !isWhitespace(next) {
             return .insert
         }
 
