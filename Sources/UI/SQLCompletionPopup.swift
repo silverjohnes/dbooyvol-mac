@@ -98,9 +98,12 @@ final class SQLCompletionPopup: NSObject, NSTableViewDataSource, NSTableViewDele
         panel.orderOut(nil)
     }
 
+    /// Moves through the list and wraps at both ends: Down from the last item
+    /// goes to the first, Up from the first goes to the last.
     func moveSelection(by delta: Int) {
         guard !items.isEmpty else { return }
-        selected = min(max(selected + delta, 0), items.count - 1)
+        let count = items.count
+        selected = ((selected + delta) % count + count) % count
         tableView.selectRowIndexes(IndexSet(integer: selected), byExtendingSelection: false)
         tableView.scrollRowToVisible(selected)
     }

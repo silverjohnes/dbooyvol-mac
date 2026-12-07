@@ -639,6 +639,7 @@ final class EditorController: ObservableObject {
 
     private var searchRanges: [NSRange] = []
     private var searchIndex = -1
+    private static let highlightColor = NSColor.systemYellow.withAlphaComponent(0.32)
 
     /// Highlights every match of the query (and its layout twin) in the active
     /// script and selects the first one. Returns the number of matches.
@@ -647,9 +648,9 @@ final class EditorController: ObservableObject {
         clearSearchHighlight()
         guard let tv = textView, let lm = tv.layoutManager else { return 0 }
         searchRanges = SearchMatcher.allRanges(in: tv.string, query: query)
-        let color = NSColor.systemYellow.withAlphaComponent(0.32)
         for range in searchRanges {
-            lm.addTemporaryAttribute(.backgroundColor, value: color, forCharacterRange: range)
+            lm.addTemporaryAttribute(.backgroundColor, value: Self.highlightColor,
+                                     forCharacterRange: range)
         }
         if let first = searchRanges.first {
             searchIndex = 0
@@ -678,5 +679,86 @@ final class EditorController: ObservableObject {
         }
         searchRanges = []
         searchIndex = -1
+        reapplyOccurrenceHighlight()
+    }
+
+    // MARK: - occurrences of the selected fragment
+
+    private var occurrenceRanges: [NSRange] = []
+    private var occurrenceQuery: String?
+
+    /// Highlights other copies of the selected fragment, like search does.
+    /// Called on every selection change; short selections (a single character)
+    /// and huge match counts are ignored so dragging stays cheap.
+    func refreshOccurrenceHighlight() {
+        guard let tv = textView, let lm = tv.layoutManager else { return }
+        let ns = tv.string as NSString
+        let limit = ns.length
+        let selection = tv.selectedRange()
+        let query = selection.length >= 2 && selection.length <= 200
+            && NSMaxRange(selection) <= limit
+            ? ns.substring(with: selection)
+            : ""
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty, trimmed == occurrenceQuery, !occurrenceRanges.isEmpty {
+            return
+        }
+        for range in occurrenceRanges where NSMaxRange(range) <= limit {
+            lm.removeTemporaryAttribute(.backgroundColor, forCharacterRange: range)
+        }
+        occurrenceRanges = []
+        occurrenceQuery = nil
+        // Removing an occurrence that overlapped a search match also removed
+        // the search colour there; put it back.
+        for range in searchRanges where NSMaxRange(range) <= limit {
+            lm.addTemporaryAttribute(.backgroundColor, value: Self.highlightColor,
+                                     forCharacterRange: range)
+        }
+        guard !trimmed.isEmpty else { return }
+        let ranges = SearchMatcher.allRanges(in: tv.string, query: query)
+        guard !ranges.isEmpty, ranges.count <= 2000 else { return }
+        occurrenceQuery = trimmed
+        occurrenceRanges = ranges
+        for range in ranges where NSMaxRange(range) <= limit {
+            lm.addTemporaryAttribute(.backgroundColor, value: Self.highlightColor,
+                                     forCharacterRange: range)
+        }
+    }
+
+    /// Drops the occurrence highlight; used after the text was edited, when
+    /// the stored ranges may no longer be valid. The whole background is
+    /// cleared because the layout manager shifts temporary attributes with
+    /// the edit, so removing the old ranges alone could leave stripes behind.
+    func clearOccurrenceHighlight() {
+        guard let tv = textView, let lm = tv.layoutManager else {
+            occurrenceRanges = []
+            occurrenceQuery = nil
+            return
+        }
+        lm.removeTemporaryAttribute(.backgroundColor,
+                                    forCharacterRange: NSRange(location: 0, length: (tv.string as NSString).length))
+        occurrenceRanges = []
+        occurrenceQuery = nil
+        reapplySearchHighlight()
+    }
+
+    /// Repaints the search ranges after the whole background was cleared.
+    private func reapplySearchHighlight() {
+        guard let lm = textView?.layoutManager else { return }
+        let limit = (textView?.string as NSString?)?.length ?? 0
+        for range in searchRanges where NSMaxRange(range) <= limit {
+            lm.addTemporaryAttribute(.backgroundColor, value: Self.highlightColor,
+                                     forCharacterRange: range)
+        }
+    }
+
+    /// Repaints the occurrence ranges after the whole background was cleared.
+    private func reapplyOccurrenceHighlight() {
+        guard let lm = textView?.layoutManager else { return }
+        let limit = (textView?.string as NSString?)?.length ?? 0
+        for range in occurrenceRanges where NSMaxRange(range) <= limit {
+            lm.addTemporaryAttribute(.backgroundColor, value: Self.highlightColor,
+                                     forCharacterRange: range)
+        }
     }
 }
