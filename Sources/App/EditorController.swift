@@ -219,6 +219,11 @@ enum SQLText {
                 }
                 let end = min(j, n)
                 if end > i + 1 {
+                    // An IN-list is one filter value: select the whole
+                    // `'a','b'` sequence rather than only its first literal.
+                    if !isLike, let list = TextSelectionRules.quotedListRange(in: ns, at: i) {
+                        return list
+                    }
                     var range = NSRange(location: i + 1, length: end - i - 1)
                     if isLike { range = trimmingMask(ns, range) }
                     if range.length > 0 { return range }

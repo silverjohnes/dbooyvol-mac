@@ -70,6 +70,68 @@ enum TextSelectionRules {
         return nil
     }
 
+    /// The whole comma-separated list of quoted values around the caret when
+    /// that list is the argument of `IN (...)`. The range includes the quotes,
+    /// so `IN ('a','b')` selects `'a','b'` and not just one value. Returns nil
+    /// for a single value or for anything that is not a plain list of literals.
+    static func quotedListRange(in s: NSString, at location: Int) -> NSRange? {
+        guard quotedContentsRange(in: s, at: location) != nil,
+              let parens = parenContentsRange(in: s, at: location) else { return nil }
+
+        let open = parens.location - 1
+        guard open >= 0, isInOperator(before: open, in: s) else { return nil }
+
+        let close = NSMaxRange(parens)
+        var literals: [NSRange] = []
+        var i = parens.location
+        while i < close {
+            while i < close, isSpace(s.character(at: i)) { i += 1 }
+            guard i < close else { break }
+            let quote = s.character(at: i)
+            guard quote == 39 || quote == 34 else { return nil }
+            let start = i
+            i += 1
+            var closed = false
+            while i < close {
+                let c = s.character(at: i)
+                if c == quote {
+                    if i + 1 < close, s.character(at: i + 1) == quote { i += 2; continue }
+                    i += 1
+                    closed = true
+                    break
+                }
+                i += 1
+            }
+            guard closed else { return nil }
+            literals.append(NSRange(location: start, length: i - start))
+            while i < close, isSpace(s.character(at: i)) { i += 1 }
+            if i < close {
+                guard s.character(at: i) == 44 else { return nil } // ,
+                i += 1
+            }
+        }
+
+        guard literals.count >= 2, let first = literals.first, let last = literals.last else { return nil }
+        let list = NSRange(location: first.location, length: NSMaxRange(last) - first.location)
+        guard NSLocationInRange(location, list) else { return nil }
+        return list
+    }
+
+    /// Whether the word ending right before `index` is `IN`.
+    private static func isInOperator(before index: Int, in s: NSString) -> Bool {
+        var i = index
+        while i > 0, isSpace(s.character(at: i - 1)) { i -= 1 }
+        let end = i
+        while i > 0, isWordChar(s.character(at: i - 1)) { i -= 1 }
+        guard end > i else { return false }
+        let word = s.substring(with: NSRange(location: i, length: end - i)).uppercased()
+        return word == "IN"
+    }
+
+    private static func isSpace(_ c: unichar) -> Bool {
+        c == 32 || c == 9 || c == 10 || c == 13
+    }
+
     /// Contents of the innermost parentheses that enclose the caret.
     /// Quotes, `--` comments and `/* */` comments are ignored while matching.
     static func parenContentsRange(in s: NSString, at location: Int) -> NSRange? {

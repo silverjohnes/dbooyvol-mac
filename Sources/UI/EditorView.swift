@@ -419,7 +419,7 @@ final class SQLTextView: NSTextView {
             window?.makeFirstResponder(self)
             let point = convert(event.locationInWindow, from: nil)
             let index = characterIndexForInsertion(at: point)
-            let word = wordRange(at: index) ?? NSRange(location: index, length: 0)
+            let word = quotedListRange(at: index) ?? wordRange(at: index) ?? NSRange(location: index, length: 0)
             setSelectedRange(word)
             wordDrag = word
             return
@@ -479,8 +479,13 @@ final class SQLTextView: NSTextView {
     override func selectionRange(forProposedRange range: NSRange, granularity: NSSelectionGranularity) -> NSRange {
         // Double click selects one word; `-` is a separator, so `a-b` gives
         // either `a` or `b` rather than the whole run.
-        if granularity == .selectByWord, let word = wordRange(at: range.location) {
-            return word
+        if granularity == .selectByWord {
+            if let list = quotedListRange(at: range.location) {
+                return list
+            }
+            if let word = wordRange(at: range.location) {
+                return word
+            }
         }
         // Triple click keeps the old convenience: the contents of a quoted
         // literal, or of the innermost parentheses when not inside quotes.
@@ -495,6 +500,12 @@ final class SQLTextView: NSTextView {
         TextSelectionRules.wordRange(in: string as NSString, at: location)
     }
 
+    /// Whole `IN (...)` list of quoted values around the caret, including the
+    /// quotes. Nil when the caret is not inside such a list.
+    private func quotedListRange(at location: Int) -> NSRange? {
+        TextSelectionRules.quotedListRange(in: string as NSString, at: location)
+    }
+
     private func quotedContentsRange(at location: Int) -> NSRange? {
         TextSelectionRules.quotedContentsRange(in: string as NSString, at: location)
     }
@@ -504,6 +515,9 @@ final class SQLTextView: NSTextView {
     /// innermost parentheses, or the text between `%` delimiters.
     private func literalContentsRange(at location: Int) -> NSRange? {
         let ns = string as NSString
+        if let list = quotedListRange(at: location) {
+            return list
+        }
         if let quoted = quotedContentsRange(at: location) {
             let maskTrimmed = SQLText.maskTrimmedRange(quoted, in: string)
             return TextSelectionRules.trimmingPercent(maskTrimmed, in: ns)
