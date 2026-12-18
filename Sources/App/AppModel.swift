@@ -1065,6 +1065,7 @@ final class AppModel: ObservableObject {
         editor.dismissCompletions()
         let tabID = activeTabID
         guard let profile = activeScriptProfile else {
+            clearResult(for: tabID)
             error = DBError(message: L10n.tr("Выберите подключение для этого скрипта"))
             showNoConnectionAlert = true
             bottomTab = .result
@@ -1160,6 +1161,9 @@ final class AppModel: ObservableObject {
                 let dbError = (error as? SidecarError)?.dbError ?? DBError(message: error.localizedDescription)
                 if !cancelled {
                     errorsByTab[tabID] = dbError
+                    // A failed run must not leave the previous query's rows
+                    // on screen as if they still belonged to this request.
+                    clearResult(for: tabID)
                 }
                 if tabID == activeTabID {
                     if !cancelled { self.error = dbError }
@@ -1702,6 +1706,22 @@ final class AppModel: ObservableObject {
             self.editor.focus()
             self.applySmartSelection()
         }
+    }
+
+    /// Drops the stored and displayed result of a tab. Used when a new run
+    /// fails so rows from an earlier query do not stay under the error.
+    private func clearResult(for tabID: UUID) {
+        resultsByTab[tabID] = nil
+        sortsByTab[tabID] = nil
+        guard tabID == activeTabID else { return }
+        result = nil
+        resultSort = nil
+        showSingleRowResult = false
+        gridSelection = nil
+        if showResultSearch {
+            closeResultSearch()
+        }
+        resetResultEditUI()
     }
 
     /// Shows the result that belongs to the active tab.
