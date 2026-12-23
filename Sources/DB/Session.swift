@@ -181,11 +181,25 @@ final class Session {
         }
     }
 
+    private static func cancelledError() -> SidecarError {
+        SidecarError(message: L10n.tr("Отменено"), executed: false)
+    }
+
+    /// `isCancelled` is checked around the awaits of the run so Stop pressed
+    /// while the connection is being established, or before the sidecar has
+    /// registered the statement, does not let the query start later.
     func execute(_ sql: String, pageSize: Int = 200,
-                 params: [String: Any] = [:]) async throws -> QueryResult {
+                 params: [String: Any] = [:],
+                 runId: String? = nil,
+                 isCancelled: () -> Bool = { false }) async throws -> QueryResult {
+        if isCancelled() { throw Self.cancelledError() }
         do {
-            return try await executeOnce(sql, pageSize: pageSize, params: params)
+            return try await executeOnce(sql, pageSize: pageSize, params: params,
+                                         runId: runId, isCancelled: isCancelled)
         } catch {
+            // A cancel is not a lost connection and must never trigger the
+            // "driver never saw the statement" retry.
+            if isCancelled() { throw Self.cancelledError() }
             // Never repeat a statement whose outcome is unknown: a lost
             // connection after the driver accepted the SQL could mean the
             // server already ran it (a commit, an INSERT, a DELETE). Retry only
@@ -207,24 +221,32 @@ final class Session {
                 _ = try? await SidecarClient.shared.call("disconnect", ["connId": old])
             }
             resetConnection()
-            return try await executeOnce(sql, pageSize: pageSize, params: params)
+            if isCancelled() { throw Self.cancelledError() }
+            return try await executeOnce(sql, pageSize: pageSize, params: params,
+                                         runId: runId, isCancelled: isCancelled)
         }
     }
 
     private func executeOnce(_ sql: String, pageSize: Int,
-                             params: [String: Any]) async throws -> QueryResult {
+                             params: [String: Any],
+                             runId: String?,
+                             isCancelled: () -> Bool) async throws -> QueryResult {
+        if isCancelled() { throw Self.cancelledError() }
         try await connect()
+        if isCancelled() { throw Self.cancelledError() }
         guard let connId else {
             throw SidecarError(message: "Нет соединения", executed: false)
         }
         let started = Date()
-        let res = try await SidecarClient.shared.call("query", [
+        var request: [String: Any] = [
             "connId": connId,
             "sql": sql,
             "kind": profile.kind.rawValue,
             "count": pageSize,
             "params": params
-        ])
+        ]
+        if let runId { request["runId"] = runId }
+        let res = try await SidecarClient.shared.call("query", request)
 
         var result = QueryResult()
         result.sql = sql
@@ -331,10 +353,14 @@ final class Session {
 
     /// Cancels whatever statement is currently executing on this connection.
     /// Used when the stop button is pressed before the first page has arrived.
-    func cancelConnection() {
+    /// `runId` lets the sidecar remember a cancel that arrives before the
+    /// query thread has created its Statement.
+    func cancelConnection(runId: String? = nil) {
         guard let connId else { return }
+        var params: [String: Any] = ["connId": connId]
+        if let runId { params["runId"] = runId }
         Task {
-            _ = try? await SidecarClient.shared.call("cancelConn", ["connId": connId])
+            _ = try? await SidecarClient.shared.call("cancelConn", params)
         }
     }
 

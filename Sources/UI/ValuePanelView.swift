@@ -336,7 +336,11 @@ struct ValuePanelView: View {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = "\(item.columnName)-\(item.rowNumber).txt"
         panel.canCreateDirectories = true
+        if let directory = AppSettings.exportDirectory {
+            panel.directoryURL = directory
+        }
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        AppSettings.exportDirectory = url.deletingLastPathComponent()
         do {
             try text.write(to: url, atomically: true, encoding: .utf8)
             saveMessage = L10n.tr("Сохранено")

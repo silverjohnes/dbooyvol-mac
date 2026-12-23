@@ -30,6 +30,12 @@ public final class Engine {
     /** Statement currently executing per connection, so Stop can cancel it
      *  before the first page (and its queryId) has been returned. */
     private final Map<String, Statement> activeStatements = new ConcurrentHashMap<>();
+    /** Cancellation handshake for the initial query: Stop can arrive before
+     *  the query thread has created its Statement, so the cancel has to be
+     *  remembered and matched against the run it was meant for. */
+    private final Object runLock = new Object();
+    private final Map<String, String> activeRuns = new HashMap<>();
+    private final Map<String, String> pendingCancelRuns = new HashMap<>();
     private int seq = 0;
 
     private Object connLock(String connId) {
@@ -605,6 +611,20 @@ public final class Engine {
 
     private Map<String, Object> queryLocked(Map<String, Object> p) throws Exception {
         String connId = Json.str(p.get("connId"));
+        String runId = Json.str(p.get("runId"));
+        if (isEmpty(runId)) runId = null;
+        if (runId != null && !beginRun(connId, runId)) {
+            throw new SQLException("Запрос отменён", "57014");
+        }
+        try {
+            return queryLockedRun(p, runId);
+        } finally {
+            if (runId != null) endRun(connId, runId);
+        }
+    }
+
+    private Map<String, Object> queryLockedRun(Map<String, Object> p, String runId) throws Exception {
+        String connId = Json.str(p.get("connId"));
         String sql = Json.str(p.get("sql"));
         String kind = Json.str(p.get("kind"));
         Connection c = conn(connId);
@@ -633,6 +653,9 @@ public final class Engine {
         activeStatements.put(connId, st);
 
         try {
+        if (runId != null && isRunCancelled(connId, runId)) {
+            throw new SQLException("Запрос отменён", "57014");
+        }
         boolean hasResult = hasBinds ? ((PreparedStatement) st).execute() : st.execute(sql);
         if (!hasResult) {
             int updateCount = st.getUpdateCount();
@@ -776,13 +799,52 @@ public final class Engine {
 
     public Map<String, Object> cancelConn(Map<String, Object> p) {
         String connId = Json.str(p.get("connId"));
-        Statement st = activeStatements.get(connId);
+        String runId = Json.str(p.get("runId"));
+        boolean relevant = true;
+        if (!isEmpty(runId)) {
+            synchronized (runLock) {
+                String active = activeRuns.get(connId);
+                // A cancel for an already finished run must not hit a newer
+                // query that has reused the same connection.
+                relevant = runId.equals(active) || active == null;
+                if (relevant) pendingCancelRuns.put(connId, runId);
+            }
+        }
+        Statement st = relevant ? activeStatements.get(connId) : null;
         if (st != null) {
             try { st.cancel(); } catch (Exception ignored) { }
         }
         Map<String, Object> r = new LinkedHashMap<>();
-        r.put("cancelled", st != null);
+        r.put("cancelled", st != null || (!isEmpty(runId) && relevant));
         return r;
+    }
+
+    private boolean beginRun(String connId, String runId) {
+        synchronized (runLock) {
+            String pending = pendingCancelRuns.get(connId);
+            if (pending != null && !pending.equals(runId)) pendingCancelRuns.remove(connId);
+            activeRuns.put(connId, runId);
+            if (runId.equals(pendingCancelRuns.remove(connId))) {
+                activeRuns.remove(connId, runId);
+                return false;
+            }
+            return true;
+        }
+    }
+
+    private boolean isRunCancelled(String connId, String runId) {
+        synchronized (runLock) {
+            return runId.equals(pendingCancelRuns.get(connId));
+        }
+    }
+
+    private void endRun(String connId, String runId) {
+        synchronized (runLock) {
+            activeRuns.remove(connId, runId);
+            if (runId.equals(pendingCancelRuns.get(connId))) {
+                pendingCancelRuns.remove(connId);
+            }
+        }
     }
 
     public Map<String, Object> cancel(Map<String, Object> p) {

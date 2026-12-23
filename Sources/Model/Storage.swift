@@ -168,6 +168,8 @@ enum AppSettings {
     static let defaultCommentMarkerSuffix = "!#"
     static let timeZoneKey = "displayTimeZone"
     static let checkExternalChangesKey = "checkExternalChanges"
+    static let openScriptsDirectoryKey = "openScriptsDirectory"
+    static let exportDirectoryKey = "exportDirectory"
     static let selectedProfileIDKey = "selectedProfileID"
     static func treeExpandedKey(_ id: UUID) -> String { "treeExpanded.\(id.uuidString)" }
 
@@ -273,6 +275,38 @@ enum AppSettings {
     static var checkExternalChanges: Bool {
         get { UserDefaults.standard.object(forKey: checkExternalChangesKey) as? Bool ?? false }
         set { UserDefaults.standard.set(newValue, forKey: checkExternalChangesKey) }
+    }
+
+    private static func existingDirectory(forKey key: String) -> URL? {
+        guard let path = UserDefaults.standard.string(forKey: key), !path.isEmpty else { return nil }
+        var isDir: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else { return nil }
+        return URL(fileURLWithPath: path, isDirectory: true)
+    }
+
+    /// Last folder where scripts were opened with ⌘O. Exports have their own
+    /// remembered folder so saving results does not move the script dialog.
+    static var openScriptsDirectory: URL? {
+        get { existingDirectory(forKey: openScriptsDirectoryKey) }
+        set {
+            if let newValue {
+                UserDefaults.standard.set(newValue.path, forKey: openScriptsDirectoryKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: openScriptsDirectoryKey)
+            }
+        }
+    }
+
+    /// Last folder where an export was saved, independent of the script folder.
+    static var exportDirectory: URL? {
+        get { existingDirectory(forKey: exportDirectoryKey) }
+        set {
+            if let newValue {
+                UserDefaults.standard.set(newValue.path, forKey: exportDirectoryKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: exportDirectoryKey)
+            }
+        }
     }
 
     static var resultFontSize: CGFloat {

@@ -190,6 +190,9 @@ final class AppModel: ObservableObject {
     private var tabsSaveWork: DispatchWorkItem?
     private struct RunningQuery {
         let profileID: UUID
+        /// Identifies one execution so a cancel that races with connection or
+        /// statement setup is applied to this run and not to the next one.
+        let runId = UUID().uuidString
         var queryID: String?
         var cancelled = false
     }
@@ -1094,7 +1097,8 @@ final class AppModel: ObservableObject {
         }
 
         setRunState(.running, for: tabID)
-        runningQueries[tabID] = RunningQuery(profileID: profile.id)
+        let running = RunningQuery(profileID: profile.id)
+        runningQueries[tabID] = running
         errorsByTab[tabID] = nil
         error = nil
         bottomTab = .result
@@ -1103,15 +1107,32 @@ final class AppModel: ObservableObject {
         status = L10n.tr("Выполняется…")
         let queryName = activeTab?.title ?? ""
 
+        let runId = running.runId
         Task {
             let s = querySession(for: tabID, profile: profile)
+            let isCancelled: () -> Bool = { [weak self] in
+                guard let self else { return true }
+                return self.runningQueries[tabID]?.cancelled ?? true
+            }
             do {
-                var r = try await s.execute(text, pageSize: pageSize, params: bindValuesForRun)
+                var r = try await s.execute(text, pageSize: pageSize, params: bindValuesForRun,
+                                            runId: runId, isCancelled: isCancelled)
                 // The tab may have been closed while the query was running.
                 guard tabs.contains(where: { $0.id == tabID }) else {
                     if !r.done, let qid = r.queryId { s.cancel(qid) }
                     runningQueries[tabID] = nil
                     setRunState(.idle, for: tabID)
+                    return
+                }
+                let cancelled = runningQueries[tabID]?.cancelled ?? false
+                runningQueries[tabID] = nil
+                if cancelled {
+                    if !r.done, let qid = r.queryId { s.closeCursor(qid) }
+                    setRunState(.idle, for: tabID)
+                    if tabID == activeTabID {
+                        status = L10n.tr("Отменено")
+                    }
+                    appendHistory(profile: profile, sql: text, result: nil, error: nil)
                     return
                 }
                 r.queryName = queryName
@@ -1126,9 +1147,7 @@ final class AppModel: ObservableObject {
                     result = r
                     resultSort = nil
                 }
-                let cancelled = runningQueries[tabID]?.cancelled ?? false
-                runningQueries[tabID] = nil
-                setRunState(cancelled ? .idle : .succeeded, for: tabID)
+                setRunState(.succeeded, for: tabID)
                 if tabID == activeTabID {
                     if let uc = r.updateCount {
                         status = L10n.fmt("Готово: изменено строк %@ · %@ мс", String(uc), String(r.durationMs))
@@ -1169,7 +1188,9 @@ final class AppModel: ObservableObject {
                     if !cancelled { self.error = dbError }
                     status = cancelled ? L10n.tr("Отменено") : L10n.tr("Ошибка")
                 }
-                noteConnectionFailure(error, profile: profile)
+                if !cancelled {
+                    noteConnectionFailure(error, profile: profile)
+                }
                 appendHistory(profile: profile, sql: text, result: nil,
                               error: cancelled ? nil : dbError.message)
             }
@@ -1253,7 +1274,7 @@ final class AppModel: ObservableObject {
             if let qid = query.queryID {
                 session.cancel(qid)
             } else {
-                session.cancelConnection()
+                session.cancelConnection(runId: query.runId)
             }
         }
         status = L10n.tr("Отмена…")
@@ -1273,11 +1294,19 @@ final class AppModel: ObservableObject {
         guard let profile = profiles.first(where: { $0.id == r.profileID }) ?? activeScriptProfile else { return }
         let querySession = querySession(for: tabID, profile: profile)
         setRunState(.running, for: tabID)
+        runningQueries[tabID] = RunningQuery(profileID: profile.id, queryID: qid)
         Task {
             do {
                 let page = try await querySession.fetch(qid, count: pageSize)
+                let cancelled = runningQueries[tabID]?.cancelled ?? false
+                runningQueries[tabID] = nil
                 guard tabs.contains(where: { $0.id == tabID }) else {
                     setRunState(.idle, for: tabID)
+                    return
+                }
+                if cancelled {
+                    setRunState(.idle, for: tabID)
+                    if tabID == activeTabID { status = L10n.tr("Отменено") }
                     return
                 }
                 var updated = resultsByTab[tabID] ?? r
@@ -1307,6 +1336,13 @@ final class AppModel: ObservableObject {
                 }
                 setRunState(.succeeded, for: tabID)
             } catch {
+                let cancelled = runningQueries[tabID]?.cancelled ?? false
+                runningQueries[tabID] = nil
+                if cancelled {
+                    setRunState(.idle, for: tabID)
+                    if tabID == activeTabID { status = L10n.tr("Отменено") }
+                    return
+                }
                 let dbError = (error as? SidecarError)?.dbError ?? DBError(message: error.localizedDescription)
                 errorsByTab[tabID] = dbError
                 if tabID == activeTabID { self.error = dbError }
@@ -1816,7 +1852,7 @@ final class AppModel: ObservableObject {
             if let qid = query.queryID {
                 session.cancel(qid)
             } else {
-                session.cancelConnection()
+                session.cancelConnection(runId: query.runId)
             }
         }
         tabSessions[id]?.disconnect()
@@ -1859,7 +1895,7 @@ final class AppModel: ObservableObject {
                 if let qid = query.queryID {
                     session.cancel(qid)
                 } else {
-                    session.cancelConnection()
+                    session.cancelConnection(runId: query.runId)
                 }
             }
         }
@@ -2232,7 +2268,13 @@ final class AppModel: ObservableObject {
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = true
         panel.message = "Скрипты .sql открываются во вкладке, базы .db / .sqlite — как подключение"
+        if let directory = AppSettings.openScriptsDirectory {
+            panel.directoryURL = directory
+        }
         guard panel.runModal() == .OK else { return }
+        if let first = panel.urls.first {
+            AppSettings.openScriptsDirectory = first.deletingLastPathComponent()
+        }
         // Remember the connection selected in the tree once: opening an
         // already-open tab must not change where the remaining files go.
         let selected = activeProfileID
@@ -2364,6 +2406,8 @@ final class AppModel: ObservableObject {
         panel.nameFieldStringValue = base.hasSuffix(".sql") ? base : base + ".sql"
         if let current = tab.filePath {
             panel.directoryURL = URL(fileURLWithPath: current).deletingLastPathComponent()
+        } else if let directory = AppSettings.openScriptsDirectory {
+            panel.directoryURL = directory
         }
         guard panel.runModal() == .OK, let url = panel.url else { return false }
         tab.filePath = url.path
@@ -3396,8 +3440,12 @@ final class AppModel: ObservableObject {
         panel.nameFieldStringValue = "query-\(stamp).\(format.ext)"
         panel.allowedContentTypes = [format.type]
         panel.canCreateDirectories = true
+        if let directory = AppSettings.exportDirectory {
+            panel.directoryURL = directory
+        }
         panel.begin { response in
             guard response == .OK, let url = panel.url else { return }
+            AppSettings.exportDirectory = url.deletingLastPathComponent()
             Task.detached(priority: .userInitiated) {
                 let outcome: Result<Void, Error>
                 do {
