@@ -225,6 +225,25 @@ private final class SingleRowTextView: NSTextView {
     @objc private func exportXMLAction(_ sender: Any?) { exportXML?() }
     @objc private func exportXLSXAction(_ sender: Any?) { exportXLSX?() }
 
+    override func mouseDown(with event: NSEvent) {
+        let point = convert(event.locationInWindow, from: nil)
+        let index = characterIndexForInsertion(at: point)
+        let ns = string as NSString
+        if event.clickCount >= 4,
+           let list = TextSelectionRules.listValueRange(in: ns, at: index) {
+            window?.makeFirstResponder(self)
+            setSelectedRange(list)
+            return
+        }
+        if event.clickCount == 3,
+           let inner = TextSelectionRules.literalContentsRange(in: ns, at: index) {
+            window?.makeFirstResponder(self)
+            setSelectedRange(inner)
+            return
+        }
+        super.mouseDown(with: event)
+    }
+
     override func selectionRange(forProposedRange range: NSRange,
                                  granularity: NSSelectionGranularity) -> NSRange {
         if granularity == .selectByWord,

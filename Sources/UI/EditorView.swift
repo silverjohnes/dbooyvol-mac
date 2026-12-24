@@ -402,11 +402,23 @@ final class SQLTextView: NSTextView {
         // A new press always ends a previous word-drag gesture, even if its
         // mouse-up was lost (for example when the window was deactivated).
         wordDrag = nil
+        let point = convert(event.locationInWindow, from: nil)
+        let clickIndex = characterIndexForInsertion(at: point)
+        // AppKit has no quadruple-click granularity: select the whole value
+        // list (IN / ANY / VALUES / ARRAY) on the fourth click.
+        if event.clickCount >= 4,
+           event.modifierFlags.intersection([.shift, .option, .command, .control]).isEmpty,
+           let list = listValueRange(at: clickIndex) {
+            window?.makeFirstResponder(self)
+            setSelectedRange(list)
+            return
+        }
         // AppKit's triple-click does not call selectionRange(forProposedRange:)
         // with .selectByParagraph; it jumps straight to the paragraph. Use the
-        // caret/word placed by the previous click and select the literal instead.
+        // clicked character's literal/list value instead.
         if event.clickCount == 3,
-           let inner = literalContentsRange(at: selectedRange().location) {
+           event.modifierFlags.intersection([.shift, .option, .command, .control]).isEmpty,
+           let inner = literalContentsRange(at: clickIndex) {
             window?.makeFirstResponder(self)
             setSelectedRange(inner)
             return
@@ -417,9 +429,7 @@ final class SQLTextView: NSTextView {
         if event.clickCount == 2,
            event.modifierFlags.intersection([.shift, .option, .command, .control]).isEmpty {
             window?.makeFirstResponder(self)
-            let point = convert(event.locationInWindow, from: nil)
-            let index = characterIndexForInsertion(at: point)
-            let word = quotedListRange(at: index) ?? wordRange(at: index) ?? NSRange(location: index, length: 0)
+            let word = wordRange(at: clickIndex) ?? NSRange(location: clickIndex, length: 0)
             setSelectedRange(word)
             wordDrag = word
             return
@@ -479,15 +489,10 @@ final class SQLTextView: NSTextView {
     override func selectionRange(forProposedRange range: NSRange, granularity: NSSelectionGranularity) -> NSRange {
         // Double click selects one word; `-` is a separator, so `a-b` gives
         // either `a` or `b` rather than the whole run.
-        if granularity == .selectByWord {
-            if let list = quotedListRange(at: range.location) {
-                return list
-            }
-            if let word = wordRange(at: range.location) {
-                return word
-            }
+        if granularity == .selectByWord, let word = wordRange(at: range.location) {
+            return word
         }
-        // Triple click keeps the old convenience: the contents of a quoted
+        // Triple click selects one list value or the contents of a quoted
         // literal, or of the innermost parentheses when not inside quotes.
         if granularity == .selectByParagraph,
            let inner = literalContentsRange(at: range.location) {
@@ -500,22 +505,24 @@ final class SQLTextView: NSTextView {
         TextSelectionRules.wordRange(in: string as NSString, at: location)
     }
 
-    /// Whole `IN (...)` list of quoted values around the caret, including the
-    /// quotes. Nil when the caret is not inside such a list.
-    private func quotedListRange(at location: Int) -> NSRange? {
-        TextSelectionRules.quotedListRange(in: string as NSString, at: location)
+    private func listValueRange(at location: Int) -> NSRange? {
+        TextSelectionRules.listValueRange(in: string as NSString, at: location)
     }
 
     private func quotedContentsRange(at location: Int) -> NSRange? {
         TextSelectionRules.quotedContentsRange(in: string as NSString, at: location)
     }
 
-    /// Triple-click target: quoted contents (without LIKE mask characters when
-    /// the literal is a LIKE/ILIKE pattern, and without `%` wildcards), the
-    /// innermost parentheses, or the text between `%` delimiters.
+    /// Triple-click target: one value of a recognised list (without quotes),
+    /// quoted contents (without LIKE mask characters when the literal is a
+    /// LIKE/ILIKE pattern, and without `%` wildcards), the innermost
+    /// parentheses, or the text between `%` delimiters.
     private func literalContentsRange(at location: Int) -> NSRange? {
         let ns = string as NSString
-        if let list = quotedListRange(at: location) {
+        if let element = TextSelectionRules.listElementRange(in: ns, at: location) {
+            return element
+        }
+        if let list = TextSelectionRules.listValueRange(in: ns, at: location) {
             return list
         }
         if let quoted = quotedContentsRange(at: location) {

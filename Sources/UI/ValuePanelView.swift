@@ -368,14 +368,22 @@ struct ValuePanelView: View {
 }
 
 
-/// Selectable, non-editable text view with the same double/triple click rules
-/// as the SQL editor: a word on double click, the contents of a quoted literal
-/// or of the innermost parentheses on triple click.
+/// Selectable, non-editable text view with the same double/triple/quadruple
+/// click rules as the SQL editor: a word on double click, one value or
+/// literal contents on triple click, and a whole list on quadruple click.
 private final class ValueTextView: NSTextView {
     override func mouseDown(with event: NSEvent) {
+        let point = convert(event.locationInWindow, from: nil)
+        let index = characterIndexForInsertion(at: point)
+        let ns = string as NSString
+        if event.clickCount >= 4,
+           let list = TextSelectionRules.listValueRange(in: ns, at: index) {
+            window?.makeFirstResponder(self)
+            setSelectedRange(list)
+            return
+        }
         if event.clickCount == 3,
-           let inner = TextSelectionRules.literalContentsRange(in: string as NSString,
-                                                               at: selectedRange().location) {
+           let inner = TextSelectionRules.literalContentsRange(in: ns, at: index) {
             window?.makeFirstResponder(self)
             setSelectedRange(inner)
             return

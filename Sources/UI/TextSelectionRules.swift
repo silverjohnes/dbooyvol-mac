@@ -1,10 +1,11 @@
 import AppKit
 
 /// Text selection rules shared by the SQL editor and the value inspector, so
-/// double and triple click behave the same in both: a word keeps dots and
-/// underscores but stops at `-`, and a triple click selects the contents of a
-/// quoted literal, of the innermost parentheses, or between `%` wildcards,
-/// without the delimiters themselves.
+/// clicks behave the same in both: a word keeps dots and underscores but stops
+/// at `-` (double click); a triple click selects the contents of a quoted
+/// literal, a list value, the innermost parentheses, or text between `%`
+/// wildcards; a quadruple click selects all values of an IN/ANY/ALL/VALUES/
+/// ARRAY list without its outer delimiters.
 enum TextSelectionRules {
     static func isWordChar(_ c: unichar) -> Bool {
         if c == 95 || c == 36 || c == 46 { return true } // _ $ .
@@ -132,9 +133,10 @@ enum TextSelectionRules {
         c == 32 || c == 9 || c == 10 || c == 13
     }
 
-    /// Contents of the innermost parentheses that enclose the caret.
+    /// Innermost matching `opener`/`closer` pair enclosing `location`.
     /// Quotes, `--` comments and `/* */` comments are ignored while matching.
-    static func parenContentsRange(in s: NSString, at location: Int) -> NSRange? {
+    private static func enclosingPair(in s: NSString, opener: Int, closer: Int,
+                                      at location: Int) -> (open: Int, close: Int)? {
         guard s.length > 0 else { return nil }
         let pos = min(max(location, 0), s.length - 1)
 
@@ -171,9 +173,9 @@ enum TextSelectionRules {
             if c == 47, next == 42 { blockComment = true; i += 2; continue }
             if c == 39 || c == 34 { quote = c; i += 1; continue }
 
-            if c == 40 {
+            if Int(c) == opener {
                 stack.append(i)
-            } else if c == 41, let open = stack.popLast() {
+            } else if Int(c) == closer, let open = stack.popLast() {
                 if pos >= open, pos <= i, best == nil || open > best!.open {
                     best = (open, i)
                 }
@@ -181,12 +183,236 @@ enum TextSelectionRules {
             i += 1
         }
 
-        guard let best else { return nil }
+        return best
+    }
+
+    /// Contents of the innermost parentheses that enclose the caret.
+    /// Quotes, `--` comments and `/* */` comments are ignored while matching.
+    static func parenContentsRange(in s: NSString, at location: Int) -> NSRange? {
+        guard let best = enclosingPair(in: s, opener: 40, closer: 41, at: location) else {
+            return nil
+        }
         return NSRange(location: best.open + 1, length: best.close - best.open - 1)
+    }
+
+    private struct ListElement {
+        let full: NSRange
+        let content: NSRange
+    }
+
+    private struct ListMatch {
+        let open: Int
+        let close: Int
+        let contents: NSRange
+        let elements: [ListElement]
+        /// From the first value's contents to the last value's contents, so
+        /// outer quotes/parentheses and surrounding spaces are left out while
+        /// the commas and inner quotes between values stay in the selection.
+        let valueRange: NSRange
+    }
+
+    private static let listKeywords: Set<String> = [
+        "IN", "ANY", "ALL", "SOME", "VALUES", "ROW", "ARRAY"
+    ]
+
+    private static let nonLiteralWords: Set<String> = [
+        "SELECT", "DISTINCT", "FROM", "WHERE", "AND", "OR", "NOT", "CASE",
+        "WHEN", "THEN", "ELSE", "END", "EXISTS", "IN", "IS", "LIKE", "ILIKE",
+        "BETWEEN", "JOIN", "ON", "USING", "UNION", "EXCEPT", "INTERSECT",
+        "ORDER", "GROUP", "BY", "HAVING", "LIMIT", "OFFSET", "FETCH",
+        "INSERT", "UPDATE", "DELETE", "INTO", "SET", "CREATE", "DROP",
+        "ALTER", "WITH", "RECURSIVE", "AS", "VALUES", "RETURNING", "WINDOW",
+        "OVER", "PARTITION"
+    ]
+
+    /// Finds the innermost recognised value list around `location`: an IN /
+    /// NOT IN list, ANY / ALL / SOME list, a VALUES tuple, a ROW list or an
+    /// ARRAY[...] list. Only plain comma-separated literals are accepted, so
+    /// subqueries and expressions are left to the normal text selection.
+    private static func listMatch(in s: NSString, at location: Int) -> ListMatch? {
+        guard s.length > 0 else { return nil }
+        let pos = min(max(location, 0), s.length - 1)
+
+        var pairs: [(open: Int, close: Int, square: Bool)] = []
+        if let p = enclosingPair(in: s, opener: 40, closer: 41, at: pos) {
+            pairs.append((p.open, p.close, false))
+        }
+        if let p = enclosingPair(in: s, opener: 91, closer: 93, at: pos) {
+            pairs.append((p.open, p.close, true))
+        }
+        guard let pair = pairs.max(by: { $0.open < $1.open }) else { return nil }
+        guard pos >= pair.open, pos <= pair.close else { return nil }
+
+        if pair.square {
+            guard precedingWord(before: pair.open, in: s) == "ARRAY" else { return nil }
+        } else {
+            let word = precedingWord(before: pair.open, in: s)
+            let isList = listKeywords.contains(word)
+                || (word.isEmpty && isValuesTuple(open: pair.open, in: s))
+            guard isList else { return nil }
+        }
+
+        let contents = NSRange(location: pair.open + 1, length: pair.close - pair.open - 1)
+        guard let elements = parseListElements(in: s, contents: contents),
+              let first = elements.first, let last = elements.last else { return nil }
+        let valueRange = NSRange(location: first.content.location,
+                                 length: NSMaxRange(last.content) - first.content.location)
+        guard valueRange.length > 0 else { return nil }
+        return ListMatch(open: pair.open, close: pair.close, contents: contents,
+                         elements: elements, valueRange: valueRange)
+    }
+
+    /// A later row of `VALUES (...), (...)` has a comma rather than the word
+    /// VALUES before its opening parenthesis.
+    private static func isValuesTuple(open: Int, in s: NSString) -> Bool {
+        var i = open - 1
+        while i >= 0, isSpace(s.character(at: i)) { i -= 1 }
+        guard i >= 0, s.character(at: i) == 44 else { return false } // ,
+
+        // Walk back over previous parenthesised tuples separated by commas.
+        var cursor = i
+        while cursor >= 0 {
+            while cursor >= 0, isSpace(s.character(at: cursor)) { cursor -= 1 }
+            if cursor >= 0, s.character(at: cursor) == 44 {
+                cursor -= 1
+                continue
+            }
+            guard cursor >= 0, s.character(at: cursor) == 41 else { return false } // )
+            var depth = 0
+            var tupleOpen = -1
+            while cursor >= 0 {
+                let c = s.character(at: cursor)
+                if c == 41 { depth += 1 }
+                else if c == 40 {
+                    depth -= 1
+                    if depth == 0 { tupleOpen = cursor; break }
+                }
+                cursor -= 1
+            }
+            guard tupleOpen >= 0 else { return false }
+            let word = precedingWord(before: tupleOpen, in: s)
+            if word == "VALUES" { return true }
+            // More than two rows: step back over the comma before this tuple.
+            var before = tupleOpen - 1
+            while before >= 0, isSpace(s.character(at: before)) { before -= 1 }
+            guard before >= 0, s.character(at: before) == 44 else { return false }
+            cursor = before - 1
+        }
+        return false
+    }
+
+    private static func parseListElements(in s: NSString, contents: NSRange) -> [ListElement]? {
+        let end = NSMaxRange(contents)
+        var i = contents.location
+        var elements: [ListElement] = []
+        var expectingElement = true
+
+        while true {
+            while i < end, isSpace(s.character(at: i)) { i += 1 }
+            if i >= end {
+                guard !expectingElement, elements.count >= 2 else { return nil }
+                return elements
+            }
+            if !expectingElement {
+                guard s.character(at: i) == 44 else { return nil } // ,
+                i += 1
+                expectingElement = true
+                continue
+            }
+            guard let element = parseListElement(in: s, at: i, end: end) else { return nil }
+            elements.append(element)
+            i = NSMaxRange(element.full)
+            expectingElement = false
+        }
+    }
+
+    private static func parseListElement(in s: NSString, at start: Int,
+                                         end: Int) -> ListElement? {
+        let quote = s.character(at: start)
+        if quote == 39 || quote == 34 {
+            var i = start + 1
+            var contentEnd = -1
+            while i < end {
+                let c = s.character(at: i)
+                if c == quote {
+                    if i + 1 < end, s.character(at: i + 1) == quote { i += 2; continue }
+                    contentEnd = i
+                    i += 1
+                    break
+                }
+                i += 1
+            }
+            guard contentEnd >= 0 else { return nil }
+            return ListElement(
+                full: NSRange(location: start, length: i - start),
+                content: NSRange(location: start + 1, length: contentEnd - start - 1)
+            )
+        }
+
+        var i = start
+        while i < end {
+            let c = s.character(at: i)
+            if isSpace(c) || c == 44 { break }
+            switch c {
+            case 40, 41, 91, 93, 123, 125: return nil // ()[]{} mean an expression
+            default: break
+            }
+            i += 1
+        }
+        guard i > start else { return nil }
+        let token = s.substring(with: NSRange(location: start, length: i - start))
+        guard isPlainListToken(token) else { return nil }
+        let range = NSRange(location: start, length: i - start)
+        return ListElement(full: range, content: range)
+    }
+
+    private static func isPlainListToken(_ token: String) -> Bool {
+        guard !token.isEmpty else { return false }
+        let upper = token.uppercased()
+        if nonLiteralWords.contains(upper) { return false }
+        let allowed = CharacterSet(charactersIn:
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.:-+@$?")
+        return token.unicodeScalars.allSatisfy { allowed.contains($0) }
+    }
+
+    /// The word immediately before `index`, skipping spaces in between.
+    private static func precedingWord(before index: Int, in s: NSString) -> String {
+        var i = index
+        while i > 0, isSpace(s.character(at: i - 1)) { i -= 1 }
+        let end = i
+        while i > 0, isWordChar(s.character(at: i - 1)) { i -= 1 }
+        guard end > i else { return "" }
+        return s.substring(with: NSRange(location: i, length: end - i)).uppercased()
+    }
+
+    /// The value selected by a triple click inside a recognised list: the
+    /// contents of the quoted literal (without quotes), or the unquoted
+    /// token (number, UUID, keyword and so on).
+    static func listElementRange(in s: NSString, at location: Int) -> NSRange? {
+        guard let match = listMatch(in: s, at: location) else { return nil }
+        let pos = min(max(location, 0), s.length - 1)
+        for element in match.elements
+        where pos >= element.full.location && pos < NSMaxRange(element.full) {
+            return element.content
+        }
+        return nil
+    }
+
+    /// The whole list selected by a quadruple click. Outer delimiters are
+    /// excluded, and for quoted lists the outer quotes are excluded too:
+    /// `IN ('a','b','c')` selects `a','b','c`.
+    static func listValueRange(in s: NSString, at location: Int) -> NSRange? {
+        listMatch(in: s, at: location)?.valueRange
     }
 
     /// The range a triple click should select, if any.
     static func literalContentsRange(in s: NSString, at location: Int) -> NSRange? {
+        if let match = listMatch(in: s, at: location) {
+            if let element = listElementRange(in: s, at: location) {
+                return element
+            }
+            return match.valueRange
+        }
         if let quoted = quotedContentsRange(in: s, at: location) {
             return trimmingPercent(quoted, in: s)
         }
