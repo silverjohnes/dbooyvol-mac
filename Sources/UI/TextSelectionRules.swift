@@ -169,8 +169,38 @@ enum TextSelectionRules {
                 i += 1
                 continue
             }
-            if c == 45, next == 45 { lineComment = true; i += 2; continue }
-            if c == 47, next == 42 { blockComment = true; i += 2; continue }
+            if c == 45, next == 45 {
+                var lineEnd = i + 2
+                while lineEnd < s.length {
+                    let d = s.character(at: lineEnd)
+                    if d == 10 || d == 13 { break }
+                    lineEnd += 1
+                }
+                if pos >= i, pos < lineEnd {
+                    // The caret is inside commented-out SQL: treat the
+                    // comment body as code so lists still select normally.
+                    i += 2
+                    continue
+                }
+                lineComment = true
+                i += 2
+                continue
+            }
+            if c == 47, next == 42 {
+                var commentEnd = i + 2
+                while commentEnd + 1 < s.length,
+                      !(s.character(at: commentEnd) == 42 && s.character(at: commentEnd + 1) == 47) {
+                    commentEnd += 1
+                }
+                let closeEnd = commentEnd + 1 < s.length ? commentEnd + 2 : s.length
+                if pos >= i, pos < closeEnd {
+                    i += 2
+                    continue
+                }
+                blockComment = true
+                i += 2
+                continue
+            }
             if c == 39 || c == 34 { quote = c; i += 1; continue }
 
             if Int(c) == opener {
