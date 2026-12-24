@@ -408,9 +408,9 @@ final class SQLTextView: NSTextView {
         // list (IN / ANY / VALUES / ARRAY) on the fourth click.
         if event.clickCount >= 4,
            event.modifierFlags.intersection([.shift, .option, .command, .control]).isEmpty,
-           let list = listValueRange(at: clickIndex) {
+           let range = quadrupleRange(at: clickIndex) {
             window?.makeFirstResponder(self)
-            setSelectedRange(list)
+            setSelectedRange(range)
             return
         }
         // AppKit's triple-click does not call selectionRange(forProposedRange:)
@@ -509,6 +509,10 @@ final class SQLTextView: NSTextView {
         TextSelectionRules.listValueRange(in: string as NSString, at: location)
     }
 
+    private func quadrupleRange(at location: Int) -> NSRange? {
+        TextSelectionRules.quadrupleRange(in: string as NSString, at: location)
+    }
+
     private func quotedContentsRange(at location: Int) -> NSRange? {
         TextSelectionRules.quotedContentsRange(in: string as NSString, at: location)
     }
@@ -528,6 +532,12 @@ final class SQLTextView: NSTextView {
         if let quoted = quotedContentsRange(at: location) {
             let maskTrimmed = SQLText.maskTrimmedRange(quoted, in: string)
             return TextSelectionRules.trimmingPercent(maskTrimmed, in: ns)
+        }
+        if let uuid = TextSelectionRules.uuidRange(in: ns, at: location) {
+            return uuid
+        }
+        if let uuid = TextSelectionRules.commentedLineUUIDRange(in: ns, at: location) {
+            return uuid
         }
         if let paren = parenContentsRange(at: location) {
             return TextSelectionRules.trimmingPercent(paren, in: ns)

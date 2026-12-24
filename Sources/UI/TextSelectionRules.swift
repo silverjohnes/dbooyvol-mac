@@ -435,6 +435,128 @@ enum TextSelectionRules {
         listMatch(in: s, at: location)?.valueRange
     }
 
+    /// Whole UUID token under the caret, including its hyphens.
+    static func uuidRange(in s: NSString, at location: Int) -> NSRange? {
+        guard s.length > 0 else { return nil }
+        let pos = min(max(location, 0), s.length - 1)
+        guard isUUIDChar(s.character(at: pos)) else { return nil }
+        var a = pos
+        var b = pos
+        while a > 0, isUUIDChar(s.character(at: a - 1)) { a -= 1 }
+        while b < s.length - 1, isUUIDChar(s.character(at: b + 1)) { b += 1 }
+        let range = NSRange(location: a, length: b - a + 1)
+        return isValidUUID(s, range) ? range : nil
+    }
+
+    private static func isUUIDChar(_ c: unichar) -> Bool {
+        if c == 45 { return true } // -
+        return (c >= 48 && c <= 57) || (c >= 65 && c <= 70) || (c >= 97 && c <= 102)
+    }
+
+    private static func isValidUUID(_ s: NSString, _ range: NSRange) -> Bool {
+        guard range.length == 36 else { return false }
+        let hyphens: Set<Int> = [8, 13, 18, 23]
+        for offset in 0..<36 {
+            let c = s.character(at: range.location + offset)
+            if hyphens.contains(offset) {
+                if c != 45 { return false }
+            } else if !isUUIDChar(c) || c == 45 {
+                return false
+            }
+        }
+        return true
+    }
+
+    /// Triple click on any word of a commented line that contains exactly one
+    /// UUID selects that UUID, so a row like
+    /// `-- Markir Plus da559e14-2727-4f38-8bda-a15e22bef528` works from any
+    /// word on the line.
+    static func commentedLineUUIDRange(in s: NSString, at location: Int) -> NSRange? {
+        guard s.length > 0, isInComment(in: s, at: location) else { return nil }
+        let (lineStart, contentsEnd) = lineRange(in: s, at: location)
+        guard contentsEnd > lineStart else { return nil }
+
+        var found: [NSRange] = []
+        var i = lineStart
+        while i < contentsEnd {
+            guard isUUIDChar(s.character(at: i)) else { i += 1; continue }
+            var j = i
+            while j < contentsEnd, isUUIDChar(s.character(at: j)) { j += 1 }
+            let run = NSRange(location: i, length: j - i)
+            if isValidUUID(s, run) { found.append(run) }
+            i = j
+        }
+        return found.count == 1 ? found[0] : nil
+    }
+
+    private static func isInComment(in s: NSString, at location: Int) -> Bool {
+        let pos = min(max(location, 0), s.length - 1)
+        var quote: unichar = 0
+        var i = 0
+        while i < s.length {
+            let c = s.character(at: i)
+            let next: unichar? = i + 1 < s.length ? s.character(at: i + 1) : nil
+            if quote != 0 {
+                if c == quote {
+                    if next == quote { i += 2; continue }
+                    quote = 0
+                }
+                i += 1
+                continue
+            }
+            if c == 39 || c == 34 { quote = c; i += 1; continue }
+            if c == 45, next == 45 {
+                var end = i + 2
+                while end < s.length {
+                    let d = s.character(at: end)
+                    if d == 10 || d == 13 { break }
+                    end += 1
+                }
+                if pos >= i, pos < end { return true }
+                i = end
+                continue
+            }
+            if c == 47, next == 42 {
+                var end = i + 2
+                while end + 1 < s.length,
+                      !(s.character(at: end) == 42 && s.character(at: end + 1) == 47) {
+                    end += 1
+                }
+                end = end + 1 < s.length ? end + 2 : s.length
+                if pos >= i, pos < end { return true }
+                i = end
+                continue
+            }
+            i += 1
+        }
+        return false
+    }
+
+    private static func lineRange(in s: NSString, at location: Int) -> (start: Int, contentsEnd: Int) {
+        let pos = min(max(location, 0), s.length - 1)
+        var lineStart = 0
+        var lineEnd = 0
+        var contentsEnd = 0
+        s.getLineStart(&lineStart, end: &lineEnd, contentsEnd: &contentsEnd,
+                       for: NSRange(location: pos, length: 0))
+        return (lineStart, contentsEnd)
+    }
+
+    /// Whole line contents without the line terminator.
+    static func lineContentsRange(in s: NSString, at location: Int) -> NSRange? {
+        guard s.length > 0 else { return nil }
+        let (start, end) = lineRange(in: s, at: location)
+        let range = NSRange(location: start, length: end - start)
+        return range.length > 0 ? range : nil
+    }
+
+    /// Target of the fourth click: the whole value list when the caret is in
+    /// one, otherwise the whole current line.
+    static func quadrupleRange(in s: NSString, at location: Int) -> NSRange? {
+        if let list = listValueRange(in: s, at: location) { return list }
+        return lineContentsRange(in: s, at: location)
+    }
+
     /// The range a triple click should select, if any.
     static func literalContentsRange(in s: NSString, at location: Int) -> NSRange? {
         if let match = listMatch(in: s, at: location) {
@@ -445,6 +567,12 @@ enum TextSelectionRules {
         }
         if let quoted = quotedContentsRange(in: s, at: location) {
             return trimmingPercent(quoted, in: s)
+        }
+        if let uuid = uuidRange(in: s, at: location) {
+            return uuid
+        }
+        if let uuid = commentedLineUUIDRange(in: s, at: location) {
+            return uuid
         }
         if let paren = parenContentsRange(in: s, at: location) {
             return trimmingPercent(paren, in: s)

@@ -230,9 +230,9 @@ private final class SingleRowTextView: NSTextView {
         let index = characterIndexForInsertion(at: point)
         let ns = string as NSString
         if event.clickCount >= 4,
-           let list = TextSelectionRules.listValueRange(in: ns, at: index) {
+           let range = TextSelectionRules.quadrupleRange(in: ns, at: index) {
             window?.makeFirstResponder(self)
-            setSelectedRange(list)
+            setSelectedRange(range)
             return
         }
         if event.clickCount == 3,
